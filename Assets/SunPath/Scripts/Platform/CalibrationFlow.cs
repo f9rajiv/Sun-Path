@@ -62,6 +62,7 @@ namespace SunPath.Platform
         static void on_scene_loaded(Scene scene, LoadSceneMode mode)
         {
             if (mode != LoadSceneMode.Single) return;            // place scenes load additively
+            remove_duplicate_ruler_cameras();                    // one ruler camera at most, in every scene
             if (scene.buildIndex >= core_index)
             {
                 opened_from_menu = false;
@@ -109,6 +110,21 @@ namespace SunPath.Platform
         {
             if (!has_saved_calibration) return "not calibrated: using the phone's own DPI (" + Screen.dpi.ToString("0") + ")";
             return "X " + PlayerPrefs.GetFloat(saved_x_key).ToString("0.0") + " dpi · Y " + PlayerPrefs.GetFloat(saved_y_key).ToString("0.0") + " dpi (saved)";
+        }
+
+        // The fork puts DisableVR (and DontDestroyOnLoad) on each ruler scene's Main Camera, so the
+        // X ruler's camera follows the student into the Y ruler scene, where the Y scene adds its
+        // own. Two identical full-screen cameras at the same depth then fight over the screen and
+        // the ruler UI never reaches it: the Y ruler looks like an empty blue screen (seen in the
+        // Editor, Phase 6). Any one of them does the job - they are the same camera with the same
+        // DisableVR - so keep the first and drop the rest, in ruler scenes and VR scenes alike.
+        static void remove_duplicate_ruler_cameras()
+        {
+            DisableVR[] persisted = Object.FindObjectsByType<DisableVR>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int index = 1; index < persisted.Length; index++)
+            {
+                Object.Destroy(persisted[index].gameObject);
+            }
         }
 
         static void silence_ruler_cameras()

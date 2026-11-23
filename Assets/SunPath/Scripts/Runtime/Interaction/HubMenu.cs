@@ -46,7 +46,7 @@ namespace SunPath
         Transform main_page;
         Transform settings_page;
         TextMeshPro status_text;
-        GazeButton labels_button, sun_path_button, dpi_button, calibrate_button, reset_button;
+        GazeButton labels_button, sun_path_button, dpi_button, calibrate_button, reset_button, season_button;
         float hub_azimuth;
         bool visible;
         bool settings_open;
@@ -82,13 +82,15 @@ namespace SunPath
             var status_panel = status.AddComponent<MeshRenderer>();
             status_panel.sharedMaterial = panel_material;
             var block = new MaterialPropertyBlock();
-            block.SetColor("_Color", new Color(0.06f, 0.07f, 0.11f));
+            block.SetColor("_Color", new Color(0.05f, 0.06f, 0.10f, 0.92f));
+            block.SetColor("_border_color", new Color(0.78f, 0.84f, 1.0f, 0.18f));
+            block.SetVector("_size", new Vector4(status_size.x, status_size.y, 0f, 0f));
             status_panel.SetPropertyBlock(block);
             status_text = WorldText.create(status.transform, "Status text", status_size * new Vector2(0.94f, 0.8f), 0.5f, TextAlignmentOptions.MidlineLeft);
             status_text.transform.localPosition = new Vector3(0f, 0f, -0.003f);
 
             // ---- Main page
-            add_row(main_page, 0, new (string, System.Action, System.Func<bool>)[]
+            GazeButton[] times = add_row(main_page, 0, new (string, System.Action, System.Func<bool>)[]
             {
                 ("Sunrise", () => time_controller.sunrise(), null),
                 ("Midday", () => time_controller.midday(), null),
@@ -96,6 +98,7 @@ namespace SunPath
                 ("Night", () => time_controller.night(), null),
                 ("Season ›", () => time_controller.next_season(), null),
             });
+            season_button = times[4];   // its label is kept up to date in update_status()
             add_place_row(main_page, 1);
             GazeButton[] toggles = add_row(main_page, 2, new (string, System.Action, System.Func<bool>)[]
             {
@@ -323,9 +326,12 @@ namespace SunPath
             string hemisphere = latitude >= 0f ? "N" : "S";
             SunPosition.SunSky sun = sky.current_sun;
             status_text.text =
-                "<b>" + PlaceCatalog.title(state.place_key).ToUpperInvariant() + "</b> · " + Mathf.Abs(latitude).ToString("0.0") + "°" + hemisphere + "\n" +
+                "<b>" + PlaceCatalog.title(state.place_key).ToUpperInvariant() + "</b> · " + Mathf.Abs(latitude).ToString("0.0") + "°" + hemisphere +
+                "    <size=80%>since " + SunTimes.current_season(state.day_of_year).name + "</size>\n" +
                 SunTimes.date_label(state.day_of_year) + " · " + SunTimes.clock(state.local_minutes) + " " + PlaceCatalog.zone_name(state.place_key, location, state.day_of_year) +
                 "    sun " + sun.elevation_degrees.ToString("0.0") + "°  " + Mathf.RoundToInt(sun.azimuth_degrees) + "° " + SunTimes.compass(sun.azimuth_degrees);
+            if (season_button != null)
+                season_button.set_label("Season ›\n<size=80%>" + SunTimes.season_step_label(state.day_of_year) + "</size>");
         }
     }
 }

@@ -16,14 +16,15 @@ namespace SunPath
         {
             public int day;
             public string name;
+            public string short_name;    // for the menu button, e.g. "20 Mar"
         }
 
         public static readonly Season[] seasons =
         {
-            new Season { day = SunPosition.day_of_year(3, 20), name = "20 March (equinox)" },
-            new Season { day = SunPosition.day_of_year(6, 21), name = "21 June (solstice)" },
-            new Season { day = SunPosition.day_of_year(9, 23), name = "23 September (equinox)" },
-            new Season { day = SunPosition.day_of_year(12, 21), name = "21 December (solstice)" },
+            new Season { day = SunPosition.day_of_year(3, 20), name = "20 March (equinox)", short_name = "20 Mar" },
+            new Season { day = SunPosition.day_of_year(6, 21), name = "21 June (solstice)", short_name = "21 Jun" },
+            new Season { day = SunPosition.day_of_year(9, 23), name = "23 September (equinox)", short_name = "23 Sep" },
+            new Season { day = SunPosition.day_of_year(12, 21), name = "21 December (solstice)", short_name = "21 Dec" },
         };
 
         // Degrees the sun stands above the horizon line at that moment (negative = hidden).
@@ -110,6 +111,24 @@ namespace SunPath
                 if (season.day > day) return season;
             }
             return seasons[0];
+        }
+
+        // The season the student is in now: the last one on or before today (before 20 March that
+        // is still December's solstice, from the turn of the year).
+        public static Season current_season(int day)
+        {
+            Season found = seasons[seasons.Length - 1];
+            foreach (Season season in seasons)
+            {
+                if (season.day <= day) found = season;
+            }
+            return found;
+        }
+
+        // "21 Jun -> 23 Sep": where we are and where the Season button goes next.
+        public static string season_step_label(int day)
+        {
+            return current_season(day).short_name + " \u2192 " + next_season(day).short_name;
         }
 
         // "06:37"

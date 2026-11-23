@@ -6,8 +6,29 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Packages/com.vrsystems.cardboard-calibration/Runtime/Ruler/Ruler_Scene_xdpi.unity
+    guid: 5133818bb4d53534daa206aa65dc5a3e
+  - enabled: 1
+    path: Packages/com.vrsystems.cardboard-calibration/Runtime/Ruler/Ruler_Scene_ydpi.unity
+    guid: 30d963e1496906d4ca8e63ee73bd4b2e
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Core.unity
+    guid: e48574c4473b246658279ebaf7a001ea
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Places/Place_oulu.unity
+    guid: 9a6aa24c4b91340a8bdc225d8b0909c1
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Places/Place_helsinki.unity
+    guid: f55447baf9c7a488194beb8e2f037835
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Places/Place_everest.unity
+    guid: 6018b9d954e6e4a35afe43d3698f51e6
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Places/Place_mexico_city.unity
+    guid: 7a05d3594059b4e4d85a6f3d2cc5c77e
+  - enabled: 1
+    path: Assets/SunPath/Scenes/Places/Place_chennai.unity
+    guid: 0e459b5538d2745bb86d5df087c96804
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1e8ca8fcf07a74e82bb786767568d4e0, type: 2}

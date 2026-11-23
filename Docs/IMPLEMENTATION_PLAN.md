@@ -29,7 +29,7 @@ Update this table (and commit it) every time a gate passes.
 | 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ✅ Done |
 | 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ✅ Done |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ✅ Done |
-| 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ⬜ Not started |
+| 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ✅ Done |
 | 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ⬜ Not started |
 | 7 | First Android build with the build profile; first phone test | APK built with the CLI; **phone checklist done by the user** | ⬜ Not started |
 | 8 | Performance and optimisation (course Part 4) | **Performance tour on the target phone, run by the user**: within budget | ⬜ Not started |
@@ -959,7 +959,44 @@ or near-ground data is wrong — compare `viewpoint.eye_elevation_m` with the we
 check `ShaderTests`. All-black capture → the camera rendered before the place loaded: run the two
 commands of that shot again. Scene changes are made in `ProjectBuilder.cs`, never in the scene files.
 
-**Log:** …
+**Log:** Passed 23 November 2026. `build_all()` →
+`materials 11; scenes Core + 5 places (oulu 0, helsinki 0, everest 0, mexico_city 0, chennai 17
+props); build list: 0 Ruler_Scene_xdpi, 1 Ruler_Scene_ydpi, 2 Core, 3 Place_oulu, 4 Place_helsinki,
+5 Place_everest, 6 Place_mexico_city, 7 Place_chennai` — `build get_settings` confirms that order.
+Only Chennai has props (17), the other four places are strip + near ground only, which matches
+their `props.json`. Template leftovers (`Assets/TutorialInfo`, `Assets/Readme.asset`,
+`Assets/Scenes`) removed. `SceneTests` exit **0**, **4/4 passed**; `console get --level error`
+empty; 20 captures rendered at 1280×720 and all 20 looked at.
+
+Captures: sky gradients plausible at every time; the strip horizon meets the near ground with no
+gap or step anywhere; no pink (missing shader) or black (missing texture) areas; today's ribbon
+with an hour dot and number per hour, hidden parts dashed and faint, the reference arcs labelled
+(21 June / Equinox / 21 Dec). Chennai shows the gopurams and temple tank NE, Chennai Central N
+across the tank, the Marina lighthouse and Bay of Bengal E and the Shore Temple SE, and a
+diagnostic view west showed the 17 props — flower/colour stalls, roadside shrine, palms, cows — in
+full vertex colour, each standing on the ground (every prop's bounds bottom sits 5 cm above the
+ground plane; nothing floating or buried). Everest shows the summit pyramid with Lhotse, Nuptse
+and Changtse labelled; Oulu's sea horizon is flat. This is also the visual confirmation that the
+Phase 3 compose-fix is right: each place opens facing its `view_azimuth_degrees` with its
+landmarks in the correct compass directions.
+
+Three things worth recording:
+1. **The sun disc is only ~4 px at the capture FOV.** At 1280×720 with the 75° camera it hides
+   inside the sun-path ribbon and looks absent in the sunrise/sunset shots. A diagnostic capture of
+   Chennai sunrise at 8° FOV shows it plainly, sitting just above the Kapaleeshwarar gopuram, so
+   the gate's "the sun disc sits on the skyline" holds. Everest sunrise shows it on the ridge even
+   at 75°; Mexico City's sunset sun is correctly hidden behind a near-field pine.
+2. **Oulu's "sunrise 04:46 / sunset 05:12" is correct, not a fault.** On 21 June Oulu has the
+   midnight sun (flat-horizon rise 02:17, set 00:23), and its real skyline rises to 11.6° in the
+   NE/E, so the sun repeatedly ducks behind the forested skyline during the small hours.
+   `find_rise` returns the first upward crossing and `find_set` the last downward crossing *within
+   the local day*, which at midsummer both fall in the morning. The sun sits 1.4–2.1° above the
+   skyline in both shots, as the preset intends.
+3. **Landmark labels collide where landmarks are close together** — Mexico City (Chapultepec /
+   Lake Texcoco / Paseo de la Reforma) and Helsinki (Cathedral / Market Square) overlap. Each label
+   is sharp and readable on its own; only the clustering is untidy. Left as a Phase 9 polish item
+   (text check with the team) rather than changed here, since `LandmarkLabels` places one label per
+   landmark by direction and de-cluttering is a design decision.
 
 ---
 

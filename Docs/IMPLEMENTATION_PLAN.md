@@ -28,7 +28,7 @@ Update this table (and commit it) every time a gate passes.
 | 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ✅ Done |
 | 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ✅ Done |
 | 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ✅ Done |
-| 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ⬜ Not started |
+| 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ✅ Done |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ⬜ Not started |
 | 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ⬜ Not started |
 | 7 | First Android build with the build profile; first phone test | APK built with the CLI; **phone checklist done by the user** | ⬜ Not started |
@@ -894,7 +894,22 @@ unity command test run --mode editor --filter ShaderTests
 NOAA formula is approximate (±0.4° near the equinoxes); do not widen tolerances beyond those above
 without noting why.
 
-**Log:** …
+**Log:** Passed 23 November 2026. `unity recompile` exit **0**. `test run --mode editor --filter
+SunMathTests` exit **0**, **11/11 passed** — solar noon, noon elevation and the 15:00 position
+against the astral references for Helsinki 21 Jun, Oulu 20 Mar, Chennai 21 Dec and Mexico City
+21 Jun, sunrise/sunset within 5 min, mountains delaying sunrise, midnight sun / polar night giving
+no crossing, EU summer time 2026 (day 87→UTC+2, 88→+3, 297→+3, 298→+2), the axis conventions
+(north +Z, east +X, up +Y, yaw = azimuth), the clock/compass/date/distance/duration texts, the
+season cycle and `AppState.set_time`'s date wrap. No tolerance was widened. `test run … --filter
+ShaderTests` exit **0**, 1/1: all five Sun Path shaders found, `ShaderHasError` false,
+`isSupported` true. `console get --level error` empty.
+
+One honest limit of this gate: the shaders were compiled and reported supported by the **Editor on
+macOS, whose graphics API is Metal** (`SystemInfo.graphicsDeviceType = Metal`), not OpenGLES3.
+`isSupported` therefore says "runs here", not "runs on the phone's GLES3 driver"; the GLES3
+variants are first built in Phase 7 (`build run`) and first run on the phone in Phase 7's checklist
+(the plan's own remedy for a stereo/eye problem there is a missing stereo macro, which all five
+shaders do have).
 
 ---
 

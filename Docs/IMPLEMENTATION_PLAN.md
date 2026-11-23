@@ -27,7 +27,7 @@ Update this table (and commit it) every time a gate passes.
 | 0 | Data and web prototype (Python bake pipeline, 5 places incl. the Chennai collage, model library) | Web prototype runs; `unity_export/` and `unity_kit/` exist in the zip | ✅ Done |
 | 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ✅ Done |
 | 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ✅ Done |
-| 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ⬜ Not started |
+| 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | 🟨 In progress |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ⬜ Not started |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ⬜ Not started |
 | 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ⬜ Not started |

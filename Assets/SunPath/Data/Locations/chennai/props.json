@@ -1,0 +1,718 @@
+{
+ "props": [
+  {
+   "model": "flower_stall",
+   "x": -30.0,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_orange",
+   "x": -25.4,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_blue",
+   "x": -20.8,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "flower_stall",
+   "x": -16.2,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_red",
+   "x": -11.6,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_orange",
+   "x": -7.0,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "flower_stall",
+   "x": -2.4,
+   "y": -7.5,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_blue",
+   "x": -11.0,
+   "y": 3.0,
+   "z": -1.65,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "flower_stall",
+   "x": -11.0,
+   "y": 7.6,
+   "z": -1.65,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "roadside_shrine",
+   "x": -9.5,
+   "y": -14.0,
+   "z": -1.65,
+   "heading": 20.0,
+   "scale": 1.0
+  },
+  {
+   "model": "cow_white",
+   "x": -6.0,
+   "y": -3.5,
+   "z": -1.65,
+   "heading": 250.0,
+   "scale": 1.0
+  },
+  {
+   "model": "cow_lying",
+   "x": 9.5,
+   "y": 6.0,
+   "z": -1.65,
+   "heading": 120.0,
+   "scale": 1.0
+  },
+  {
+   "model": "cow_brown",
+   "x": -4.0,
+   "y": 9.0,
+   "z": -1.65,
+   "heading": 40.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": -17.0,
+   "y": 14.0,
+   "z": -1.65,
+   "heading": 245.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": -8.0,
+   "y": -19.0,
+   "z": -1.65,
+   "heading": 215.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": -19.0,
+   "y": -9.0,
+   "z": -1.65,
+   "heading": 278.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": -6.0,
+   "y": 19.0,
+   "z": -1.65,
+   "heading": 347.0,
+   "scale": 1.0
+  }
+ ],
+ "baked_models": [
+  {
+   "model": "gopuram_kapaleeshwarar_east",
+   "x": 367.71,
+   "y": 160.41,
+   "z": -5.36,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "gopuram_west",
+   "x": 237.55,
+   "y": 160.41,
+   "z": -1.65,
+   "heading": 270.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 246.7,
+   "y": 94.04,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 286.7,
+   "y": 94.04,
+   "z": -2.18,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 326.7,
+   "y": 94.04,
+   "z": -3.5,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 366.7,
+   "y": 94.04,
+   "z": -5.31,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 246.7,
+   "y": 226.79,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 286.7,
+   "y": 226.79,
+   "z": -2.18,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 326.7,
+   "y": 226.79,
+   "z": -3.5,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 366.7,
+   "y": 226.79,
+   "z": -5.31,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 226.7,
+   "y": 114.04,
+   "z": -1.65,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 226.7,
+   "y": 206.79,
+   "z": -1.65,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 378.56,
+   "y": 114.04,
+   "z": -5.93,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "striped_wall_40m",
+   "x": 378.56,
+   "y": 206.79,
+   "z": -5.93,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "temple_vimana",
+   "x": 302.63,
+   "y": 160.41,
+   "z": -2.65,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "temple_vimana",
+   "x": 286.36,
+   "y": 188.07,
+   "z": -2.17,
+   "heading": 90.0,
+   "scale": 0.75
+  },
+  {
+   "model": "roadside_shrine",
+   "x": 335.17,
+   "y": 132.76,
+   "z": -3.83,
+   "heading": 90.0,
+   "scale": 1.6
+  },
+  {
+   "model": "temple_tank",
+   "x": 85.69,
+   "y": 116.16,
+   "z": -1.65,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "chennai_central",
+   "x": 60.0,
+   "y": 330.0,
+   "z": -1.65,
+   "heading": 180.0,
+   "scale": 1.0
+  },
+  {
+   "model": "lighthouse_chennai",
+   "x": 420.0,
+   "y": -60.0,
+   "z": -7.49,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "shore_temple",
+   "x": 405.0,
+   "y": -210.0,
+   "z": -7.12,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 428.0,
+   "y": -140.0,
+   "z": -7.65,
+   "heading": 85.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 422.0,
+   "y": -118.0,
+   "z": -7.54,
+   "heading": 92.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 428.0,
+   "y": -95.0,
+   "z": -7.65,
+   "heading": 88.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 422.0,
+   "y": -30.0,
+   "z": -7.54,
+   "heading": 95.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 428.0,
+   "y": -5.0,
+   "z": -7.65,
+   "heading": 91.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 422.0,
+   "y": 22.0,
+   "z": -7.54,
+   "heading": 87.0,
+   "scale": 1.0
+  },
+  {
+   "model": "fishing_boat",
+   "x": 428.0,
+   "y": 48.0,
+   "z": -7.65,
+   "heading": 94.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_orange",
+   "x": 388.0,
+   "y": -80.0,
+   "z": -6.41,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_blue",
+   "x": 388.0,
+   "y": -75.4,
+   "z": -6.41,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "flower_stall",
+   "x": 388.0,
+   "y": -70.8,
+   "z": -6.41,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_red",
+   "x": 388.0,
+   "y": 60.0,
+   "z": -6.41,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "stall_orange",
+   "x": 388.0,
+   "y": 64.6,
+   "z": -6.41,
+   "heading": 90.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 418.0,
+   "y": -210.0,
+   "z": -7.45,
+   "heading": 0.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 414.24,
+   "y": -186.14,
+   "z": -7.37,
+   "heading": 47.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 403.69,
+   "y": -167.0,
+   "z": -7.08,
+   "heading": 94.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 388.46,
+   "y": -156.38,
+   "z": -6.43,
+   "heading": 141.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 371.54,
+   "y": -156.38,
+   "z": -5.56,
+   "heading": 188.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 356.31,
+   "y": -167.0,
+   "z": -4.77,
+   "heading": 235.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 345.76,
+   "y": -186.14,
+   "z": -4.27,
+   "heading": 282.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 342.0,
+   "y": -210.0,
+   "z": -4.11,
+   "heading": 329.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 345.76,
+   "y": -233.86,
+   "z": -4.27,
+   "heading": 16.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 356.31,
+   "y": -253.0,
+   "z": -4.77,
+   "heading": 63.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 371.54,
+   "y": -263.62,
+   "z": -5.56,
+   "heading": 110.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 388.46,
+   "y": -263.62,
+   "z": -6.43,
+   "heading": 157.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 403.69,
+   "y": -253.0,
+   "z": -7.08,
+   "heading": 204.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 414.24,
+   "y": -233.86,
+   "z": -7.37,
+   "heading": 251.0,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 165.55,
+   "y": 118.26,
+   "z": -1.65,
+   "heading": 218.6,
+   "scale": 0.963
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 10.64,
+   "y": 172.01,
+   "z": -1.65,
+   "heading": 195.8,
+   "scale": 1.121
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 75.96,
+   "y": 217.4,
+   "z": -1.65,
+   "heading": 133.1,
+   "scale": 1.141
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 145.76,
+   "y": 18.6,
+   "z": -1.65,
+   "heading": 253.8,
+   "scale": 1.133
+  },
+  {
+   "model": "coconut_palm",
+   "x": 34.37,
+   "y": 215.65,
+   "z": -1.65,
+   "heading": 180.1,
+   "scale": 1.138
+  },
+  {
+   "model": "coconut_palm",
+   "x": 161.03,
+   "y": 88.4,
+   "z": -1.65,
+   "heading": 230.8,
+   "scale": 1.132
+  },
+  {
+   "model": "coconut_palm",
+   "x": 165.27,
+   "y": 73.21,
+   "z": -1.65,
+   "heading": 243.3,
+   "scale": 0.993
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 163.85,
+   "y": 63.8,
+   "z": -1.65,
+   "heading": 68.7,
+   "scale": 0.988
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 39.59,
+   "y": 18.33,
+   "z": -1.65,
+   "heading": 318.3,
+   "scale": 0.965
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 119.22,
+   "y": 19.41,
+   "z": -1.65,
+   "heading": 193.4,
+   "scale": 1.096
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 9.6,
+   "y": 93.25,
+   "z": -1.65,
+   "heading": 154.6,
+   "scale": 1.0
+  },
+  {
+   "model": "coconut_palm",
+   "x": 149.53,
+   "y": 14.24,
+   "z": -1.65,
+   "heading": 110.6,
+   "scale": 1.092
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 164.95,
+   "y": 96.22,
+   "z": -1.65,
+   "heading": 84.1,
+   "scale": 0.874
+  },
+  {
+   "model": "coconut_palm",
+   "x": 125.97,
+   "y": 216.39,
+   "z": -1.65,
+   "heading": 182.1,
+   "scale": 0.871
+  },
+  {
+   "model": "coconut_palm",
+   "x": 7.46,
+   "y": 121.11,
+   "z": -1.65,
+   "heading": 232.1,
+   "scale": 0.961
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 161.7,
+   "y": 116.03,
+   "z": -1.65,
+   "heading": 204.6,
+   "scale": 1.035
+  },
+  {
+   "model": "coconut_palm",
+   "x": 47.21,
+   "y": 213.09,
+   "z": -1.65,
+   "heading": 173.2,
+   "scale": 0.884
+  },
+  {
+   "model": "coconut_palm",
+   "x": 109.15,
+   "y": 215.59,
+   "z": -1.65,
+   "heading": 215.1,
+   "scale": 1.13
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 160.57,
+   "y": 40.96,
+   "z": -1.65,
+   "heading": 116.1,
+   "scale": 1.077
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 161.97,
+   "y": 118.13,
+   "z": -1.65,
+   "heading": 65.9,
+   "scale": 0.935
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 73.84,
+   "y": 14.22,
+   "z": -1.65,
+   "heading": 295.8,
+   "scale": 1.039
+  },
+  {
+   "model": "coconut_palm",
+   "x": 161.87,
+   "y": 189.88,
+   "z": -1.65,
+   "heading": 305.5,
+   "scale": 0.952
+  },
+  {
+   "model": "coconut_palm",
+   "x": 163.26,
+   "y": 162.06,
+   "z": -1.65,
+   "heading": 226.7,
+   "scale": 0.995
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 141.26,
+   "y": 13.84,
+   "z": -1.65,
+   "heading": 127.4,
+   "scale": 1.04
+  },
+  {
+   "model": "coconut_palm_tall",
+   "x": 123.6,
+   "y": 213.04,
+   "z": -1.65,
+   "heading": 30.6,
+   "scale": 1.132
+  }
+ ]
+}

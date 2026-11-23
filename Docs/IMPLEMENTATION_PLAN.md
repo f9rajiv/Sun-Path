@@ -26,7 +26,7 @@ Update this table (and commit it) every time a gate passes.
 |---|-------|-------------------------------|--------|
 | 0 | Data and web prototype (Python bake pipeline, 5 places incl. the Chennai collage, model library) | Web prototype runs; `unity_export/` and `unity_kit/` exist in the zip | ✅ Done |
 | 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ✅ Done |
-| 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ⬜ Not started |
+| 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ✅ Done |
 | 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ⬜ Not started |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ⬜ Not started |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ⬜ Not started |
@@ -766,7 +766,31 @@ set` refuses `scripting-backend` → Android is not the active target (step 1). 
 lists the real names. XR eval returns no loaders → `Assets/XR` was copied before the fork was
 installed: re-run step 3.
 
-**Log:** …
+**Log:** Passed 23 November 2026 (CLI 1.0.0). Read-backs:
+`build.target` → `EditorUserBuildSettings.activeBuildTarget` = **Android** (note: `build.target
+switch` answered synchronously with `status: completed, activeBuildTarget: Android`, and
+`switch_status` then reports `status: idle`, not the `"success": true` of the plan — in CLI 1.0.0
+`switch_status` describes a *running* job only, so the target was verified with a `script eval`).
+Packages: **com.vrsystems.cardboard-calibration 1.32.0-dpi.1** (Git), com.unity.xr.management
+4.6.1, com.unity.xr.legacyinputhelpers 2.1.12, com.unity.xr.core-utils 2.6.0, com.unity.pipeline
+1.0.1; `com.google.xr.cardboard` **absent** (`package list --format json` is JSON **Lines**, one
+object per line, so it is grepped, not parsed as one document). XR: `init on start=True
+loaders=Google.XR.Cardboard.XRLoader`. Gradle: all four Cardboard dependencies in
+`mainTemplate.gradle`, `useAndroidX`/`enableJetifier` true. TMP essentials imported. Player
+settings read back exactly as expected: `fi.oulu.sunpath | Linear | LandscapeRight | OpenGLES3 |
+min 27 | target 35 | ARMv7, ARM64 | internet True | Activity | aab False`. Layer: `Gaze index=8`.
+URP `Mobile_RPAsset`: HDR false, MSAA `_2x`, render scale 1.0, main/additional lights `Disabled`,
+both shadow flags false, depth/opaque texture false, SRP batcher true, dynamic batching false
+(`get_fields --detail value` prints `key: value` lines, not JSON). Build profile
+`Assets/Settings/Build Profiles/SunPath_Android.asset`, platform Android, isActive true.
+**One fix to the kit (Rule 10):** `ProjectBuilder.build_core_scene` did not compile — its locals
+`overlay`, `toast_panel`, `ui_panel` and `fader` shadowed the `const string` path fields of the
+same names, so `load<Material>(overlay)` read the local being declared (CS1503/CS0165/CS0844).
+The four locals were renamed to `overlay_material`, `toast_panel_material`, `ui_panel_material`
+and `screen_fader` (the `ScreenFader` component local) and their uses updated; nothing else
+changed. After that `unity recompile` exits **0**. Gate: `test run --mode editor --filter
+ProjectSettingsTests` exit **0**, **9/9 passed**; `console get --level error` empty (the console
+was cleared after the fix, since it still held the pre-fix compile errors).
 
 ---
 

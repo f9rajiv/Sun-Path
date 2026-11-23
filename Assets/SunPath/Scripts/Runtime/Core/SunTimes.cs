@@ -1,0 +1,151 @@
+// Sunrise, sunset, noon and seasons for one place and day, measured against a horizon
+// line: the real skyline of the place (mountains, buildings) or a flat horizon for tests.
+// Port of find_skyline_crossing(), daylight_minutes() and the season list of the web prototype.
+using System;
+using System.Globalization;
+using UnityEngine;
+
+namespace SunPath
+{
+    public static class SunTimes
+    {
+        // Apparent elevation of the sun's centre when its top edge touches a flat sea horizon.
+        public const float sea_horizon_degrees = -0.22f;
+
+        public struct Season
+        {
+            public int day;
+            public string name;
+        }
+
+        public static readonly Season[] seasons =
+        {
+            new Season { day = SunPosition.day_of_year(3, 20), name = "20 March (equinox)" },
+            new Season { day = SunPosition.day_of_year(6, 21), name = "21 June (solstice)" },
+            new Season { day = SunPosition.day_of_year(9, 23), name = "23 September (equinox)" },
+            new Season { day = SunPosition.day_of_year(12, 21), name = "21 December (solstice)" },
+        };
+
+        // Degrees the sun stands above the horizon line at that moment (negative = hidden).
+        public static float clearance(SunPosition.Place place, Func<float, float> horizon_at, int day, float minutes)
+        {
+            SunPosition.SunSky sun = SunPosition.solar_position(place, day, minutes);
+            return sun.elevation_degrees - horizon_at(sun.azimuth_degrees);
+        }
+
+        // First moment of the local day when the sun climbs over the horizon line.
+        public static bool find_rise(SunPosition.Place place, Func<float, float> horizon_at, int day, out float minutes)
+        {
+            const float step = 2f;
+            float previous = clearance(place, horizon_at, day, 0f);
+            for (float time = step; time <= 1440f; time += step)
+            {
+                float current = clearance(place, horizon_at, day, time);
+                if (previous < 0f && current >= 0f)
+                {
+                    minutes = refine(place, horizon_at, day, time - step, time);
+                    return true;
+                }
+                previous = current;
+            }
+            minutes = 0f;
+            return false;
+        }
+
+        // Last moment of the local day when the sun drops below the horizon line.
+        public static bool find_set(SunPosition.Place place, Func<float, float> horizon_at, int day, out float minutes)
+        {
+            const float step = 2f;
+            bool found = false;
+            minutes = 0f;
+            float previous = clearance(place, horizon_at, day, 0f);
+            for (float time = step; time <= 1440f; time += step)
+            {
+                float current = clearance(place, horizon_at, day, time);
+                if (previous >= 0f && current < 0f)
+                {
+                    minutes = refine(place, horizon_at, day, time - step, time);
+                    found = true;
+                }
+                previous = current;
+            }
+            return found;
+        }
+
+        // Bisection between two times on opposite sides of the horizon line (to ~0.1 s).
+        static float refine(SunPosition.Place place, Func<float, float> horizon_at, int day, float low, float high)
+        {
+            bool low_above = clearance(place, horizon_at, day, low) >= 0f;
+            for (int iteration = 0; iteration < 20; iteration++)
+            {
+                float middle = (low + high) * 0.5f;
+                bool middle_above = clearance(place, horizon_at, day, middle) >= 0f;
+                if (middle_above == low_above) low = middle;
+                else high = middle;
+            }
+            return (low + high) * 0.5f;
+        }
+
+        public static float solar_noon(SunPosition.Place place, int day)
+        {
+            return Mathf.Repeat(SunPosition.solar_noon_minutes(place, day), 1440f);
+        }
+
+        // Minutes of the day when the sun is above the horizon line.
+        public static float daylight_minutes(SunPosition.Place place, Func<float, float> horizon_at, int day)
+        {
+            const float step = 2f;
+            float total = 0f;
+            for (float time = step * 0.5f; time < 1440f; time += step)
+            {
+                if (clearance(place, horizon_at, day, time) >= 0f) total += step;
+            }
+            return total;
+        }
+
+        public static Season next_season(int day)
+        {
+            foreach (Season season in seasons)
+            {
+                if (season.day > day) return season;
+            }
+            return seasons[0];
+        }
+
+        // "06:37"
+        public static string clock(float minutes)
+        {
+            int total = Mathf.FloorToInt(Mathf.Repeat(minutes, 1440f) + 0.5f) % 1440;
+            return (total / 60).ToString("00") + ":" + (total % 60).ToString("00");
+        }
+
+        // "18 h 52 min"
+        public static string duration(float minutes)
+        {
+            int total = Mathf.RoundToInt(minutes);
+            return (total / 60) + " h " + (total % 60) + " min";
+        }
+
+        static readonly string[] compass_points = { "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW" };
+
+        public static string compass(float azimuth_degrees)
+        {
+            int index = Mathf.RoundToInt(Mathf.Repeat(azimuth_degrees, 360f) / 22.5f) % 16;
+            return compass_points[index];
+        }
+
+        // "18 Nov"
+        public static string date_label(int day)
+        {
+            return new DateTime(SunPosition.calendar_year, 1, 1).AddDays(day - 1).ToString("d MMM", CultureInfo.InvariantCulture);
+        }
+
+        // Same wording as the web labels: "400 m away", "5.6 km away", "17 km away".
+        public static string distance_label(float distance_km)
+        {
+            if (distance_km < 1f) return Mathf.Max(50f, Mathf.Round(distance_km * 10f) * 100f).ToString("0", CultureInfo.InvariantCulture) + " m away";
+            if (distance_km < 10f) return distance_km.ToString("0.0", CultureInfo.InvariantCulture) + " km away";
+            return Mathf.Round(distance_km).ToString("0", CultureInfo.InvariantCulture) + " km away";
+        }
+    }
+}

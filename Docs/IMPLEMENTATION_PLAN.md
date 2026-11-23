@@ -30,7 +30,7 @@ Update this table (and commit it) every time a gate passes.
 | 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ✅ Done |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ✅ Done |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ✅ Done |
-| 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ⬜ Not started |
+| 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ✅ Done |
 | 7 | First Android build with the build profile; first phone test | APK built with the CLI; **phone checklist done by the user** | ⬜ Not started |
 | 8 | Performance and optimisation (course Part 4) | **Performance tour on the target phone, run by the user**: within budget | ⬜ Not started |
 | 9 | Classroom polish and release build | release APK; classroom pilot checklist (user) | ⬜ Not started |
@@ -1046,7 +1046,40 @@ trip ends in the wrong scene → Build Settings order (Core must be index 2). Th
 fails only because XR Plug-in Management logs an error in the Editor (no loader for macOS) → add
 `LogAssert.Expect` for that exact message in the test and note it here; never ignore all messages.
 
-**Log:** …
+**Log:** Passed 23 November 2026. Automatic: all **32 EditMode tests** pass and PlayMode
+`CorePlayTests` **5/5** (11.4 s), including the calibration round trip; `console get --level error`
+empty. No `LogAssert.Expect` workaround was needed (XR Plug-in Management logged no loader error
+on macOS). Editor session run by the user (Rule 3): places, menu, presets, dwell, carrying the
+sun, toggles and the Settings page all behaved — *"looks nice, working"*. Three things came out of
+that session and were fixed before the phase was closed:
+
+1. **The Y ruler never appeared (real bug).** From Settings › Calibrate screen the X ruler opened,
+   but after its *Done* the screen went plain blue with no UI. Cause: the fork puts `DisableVR` on
+   each ruler scene's Main Camera and that component calls `DontDestroyOnLoad`, so the X ruler's
+   camera follows the student into the Y scene, which brings its own. Two identical full-screen
+   cameras at the same depth then fight over the screen and the ruler UI never reaches it.
+   `CalibrationFlow` cleaned those cameras up only when entering a VR scene (`silence_ruler_cameras`)
+   or when opening the rulers from the menu, so the ruler→ruler step was the gap. Fix:
+   `CalibrationFlow.remove_duplicate_ruler_cameras()` keeps at most one ruler camera on every
+   single-mode scene load. Verified through the real button path: X → Done → the Y ruler renders
+   (one camera) → Done → back in Core with the place and date kept, one enabled camera and
+   `Camera.main` on Core's camera. Capture: `Builds/Captures/diag_ruler_y_fixed.png`.
+2. **Menu buttons looked unfinished.** `SunPath/UnlitColor` now draws a rounded rectangle with a
+   thin border, computed in the fragment shader from the panel's size in metres (passed per
+   renderer in the MaterialPropertyBlock, so one material still serves every panel); fill is
+   translucent dark, hover brightens it and warms the border, the current place stays orange.
+   The larger part of the problem was text, not shape: every label was auto-sized to its own box,
+   so "Oulu" came out twice the size of "Mexico City" and the rows looked ragged. All buttons now
+   share one font size (0.26) with a narrow auto-size floor (0.15), so only the longest labels
+   shrink. Capture: `Builds/Captures/diag_menu_zoom2.png`.
+3. **The Season button said nothing about seasons.** It now shows the step it will take —
+   "Season ›" over "21 Dec → 20 Mar" — and the status bar names the season the student is in
+   ("OULU · 65.0°N   since 21 December (solstice)"). New helpers `SunTimes.current_season()` and
+   `SunTimes.season_step_label()`, with a `short_name` on each `Season`.
+
+A trap worth recording for later Editor work: driving the menu from `script eval` leaves the gaze
+resting on whatever button is under the reticle, and the 1.2 s dwell then presses it by itself, so
+the date and place can change under you while you investigate something else.
 
 ---
 

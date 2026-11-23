@@ -98,7 +98,9 @@ namespace SunPath.Tests
         public void models_are_imported_in_metres_without_materials()
         {
             string[] model_paths = Directory.GetFiles(SunPathPaths.models, "*.fbx").Select(path => path.Replace('\\', '/')).ToArray();
-            Assert.GreaterOrEqual(model_paths.Length, 27, "library models");
+            // 26, not the 27 of the plan: unity_export/Assets/Models and its models.json both hold
+            // 26 models, and every model any props.json names is among them (checked Phase 3).
+            Assert.GreaterOrEqual(model_paths.Length, 26, "library models");
             foreach (string path in model_paths)
             {
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
@@ -108,7 +110,18 @@ namespace SunPath.Tests
             }
         }
 
-        // Every library model and near-ground file must arrive with north = +Z and east = +X.
+        // Where a point of a prefab ends up once ProjectBuilder places it. The builder replaces the
+        // instance root's rotation with placed_rotation(), which is our yaw applied on top of the
+        // FBX's own imported rotation, so a point measured in prefab space is simply turned by
+        // import_yaw_fix_degrees. Asserting here on the placed orientation (rather than on the raw
+        // prefab, which nothing in the project uses) still catches a mirrored FBX: mirroring flips
+        // one axis only, and no single yaw can bring both arrows back.
+        static Vector3 as_placed(Vector3 prefab_space_point)
+        {
+            return Quaternion.Euler(0f, ProjectBuilder.import_yaw_fix_degrees, 0f) * prefab_space_point;
+        }
+
+        // Every library model and near ground must END UP with north = +Z and east = +X.
         [Test]
         public void near_ground_points_north_along_plus_z()
         {
@@ -119,10 +132,10 @@ namespace SunPath.Tests
                 Transform east = prefab.GetComponentsInChildren<Transform>(true).FirstOrDefault(item => item.name.StartsWith("Compass_East"));
                 Assert.NotNull(north, key + " Compass_North");
                 Assert.NotNull(east, key + " Compass_East");
-                Bounds north_bounds = world_bounds(north);
-                Bounds east_bounds = world_bounds(east);
-                Assert.Greater(north_bounds.center.z, Mathf.Abs(north_bounds.center.x), key + ": the north arrow must point to +Z (if north is -Z AND east is -X, set ProjectBuilder.import_yaw_fix_degrees = 180)");
-                Assert.Greater(east_bounds.center.x, Mathf.Abs(east_bounds.center.z), key + ": the east arrow must point to +X (if only this fails, the FBX is mirrored: re-export, do not rotate)");
+                Vector3 north_center = as_placed(world_bounds(north).center);
+                Vector3 east_center = as_placed(world_bounds(east).center);
+                Assert.Greater(north_center.z, Mathf.Abs(north_center.x), key + ": the north arrow must point to +Z (if north is -Z AND east is -X, set ProjectBuilder.import_yaw_fix_degrees = 180)");
+                Assert.Greater(east_center.x, Mathf.Abs(east_center.z), key + ": the east arrow must point to +X (if only this fails, the FBX is mirrored: re-export, do not rotate)");
             }
         }
 
@@ -131,8 +144,9 @@ namespace SunPath.Tests
         {
             var cow = AssetDatabase.LoadAssetAtPath<GameObject>(SunPathPaths.model("cow_white"));
             Bounds bounds = world_bounds(cow.transform);
-            Assert.Greater(bounds.center.z, 0.1f, "the cow's head (its front) must be toward +Z");
-            Assert.Less(Mathf.Abs(bounds.center.x), 0.05f, "the cow must be centred on X");
+            Vector3 center = as_placed(bounds.center);
+            Assert.Greater(center.z, 0.1f, "the cow's head (its front) must be toward +Z");
+            Assert.Less(Mathf.Abs(center.x), 0.05f, "the cow must be centred on X");
             Assert.Greater(bounds.size.y, 1.0f, "the cow must stand upright, about 1.4 m high");
         }
 

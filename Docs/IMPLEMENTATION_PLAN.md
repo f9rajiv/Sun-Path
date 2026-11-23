@@ -27,7 +27,7 @@ Update this table (and commit it) every time a gate passes.
 | 0 | Data and web prototype (Python bake pipeline, 5 places incl. the Chennai collage, model library) | Web prototype runs; `unity_export/` and `unity_kit/` exist in the zip | ✅ Done |
 | 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ✅ Done |
 | 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ✅ Done |
-| 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | 🟨 In progress |
+| 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ✅ Done |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ⬜ Not started |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ⬜ Not started |
 | 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ⬜ Not started |
@@ -833,7 +833,38 @@ wrong → the FBX is mirrored: stop and re-export from the Python pipeline (`exp
 `build_assets.py` use FBX axis forward = Z, up = Y, apply transform). Size mismatch → the import
 rules did not run for that file: `unity command script eval 'AssetDatabase.ImportAsset("<path>", ImportAssetOptions.ForceUpdate); return "ok";'`.
 
-**Log:** …
+**Log:** Passed 23 November 2026. Copy/import: 5 places × 7 strip textures + the hour atlas =
+**36 textures** (`FindAssets("t:Texture2D")`), 31 FBX (26 library models + 5 near grounds), no
+`.glb`, `CityChunk/` or `preview.png` copied; `console get --level error` empty. Colour strip
+read-back (`asset get_import_settings --platform Android`): sRGB **true**, NPOT **None**, wrap
+Repeat, mipmaps on, max 4096, Android override ASTC_6x6 — the import rules ran by themselves.
+All 31 FBX checked by `script eval`: materialImportMode None, useFileScale true, globalScale 1
+(0 wrong). Gate: `test run --mode editor --filter DataImportTests` exit **0**, **7/7 passed**;
+`ProjectSettingsTests` re-run after the code changes, still 9/9.
+
+Two facts of the baked data differ from this plan, both found by the gate and fixed in code
+(Rule 10), decided with the user:
+
+1. **The library has 26 models, not 27.** `unity_export/Assets/Models` holds 26 `.fbx` and its
+   `models.json` 26 entries, and every model any `props.json` names is among them (only Chennai
+   has props: 17). `DataImportTests` now asserts `>= 26`.
+2. **Everything imports 180° off, by two different routes.** Measured per file: the 5
+   `near_ground.fbx` have root rotation **0** with their mesh data turned around (`Compass_North`
+   at −Z, `Compass_East` at −X); the 26 library models have root rotation **(0,180,0)** with mesh
+   data already facing +Z (the cow's head at +Z in mesh space). Both arrows are flipped, so this
+   is the plan's documented `import_yaw_fix_degrees = 180` case, **not** a mirrored FBX — no
+   re-export was needed. But `ProjectBuilder` *replaced* each instance's root rotation
+   (`localRotation = Euler(0, heading + fix, 0)`), which discards the FBX's own rotation, so one
+   scalar could never fit both families: `fix = 180` fixed the near grounds and turned every prop
+   backwards, `fix = 0` the reverse. Fix: `import_yaw_fix_degrees = 180` **and** a new
+   `ProjectBuilder.placed_rotation(prefab, heading)` that *composes* our yaw with the prefab's
+   imported rotation (`Euler(0, heading + fix, 0) * prefab.transform.localRotation`), used for
+   both the near ground and the props — props get `heading + 180 + 180 = heading`, near grounds
+   `180 + 0 = 180`, both correct. The two orientation tests now assert on the orientation
+   `ProjectBuilder` actually places (a prefab-space point turned by the yaw fix) instead of on the
+   raw prefab, which nothing in the project uses; a mirrored FBX would still fail them, since
+   mirroring flips one axis only and no single yaw brings both arrows back. Phase 5's captures are
+   the visual confirmation (Oulu must face the sea at 215°, Chennai's gopurams NE).
 
 ---
 

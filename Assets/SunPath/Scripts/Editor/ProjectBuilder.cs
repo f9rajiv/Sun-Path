@@ -152,10 +152,26 @@ namespace SunPath.EditorTools
             return material;
         }
 
-        // 0 when DataImportTests show north = +Z and east = +X (expected). Set to 180 only if BOTH
-        // arrows point the wrong way (north -Z, east -X): every imported mesh is then turned
-        // around. Positions from props.json are in our own frame and never change.
-        public const float import_yaw_fix_degrees = 0f;
+        // 0 when DataImportTests show north = +Z and east = +X. Set to 180 when BOTH arrows point
+        // the wrong way (north -Z, east -X): every imported mesh is then turned around.
+        // Positions from props.json are in our own frame and never change.
+        //
+        // 180 here (Phase 3, 23 Nov 2026): the baked data is uniformly 180 degrees off, but it
+        // arrives that way through two different routes, so the fix must COMPOSE with each FBX's
+        // own root rotation (see placed_rotation below), never replace it:
+        //   near_ground.fbx (5 files): root rotation 0, mesh data turned around;
+        //   library models (26 files): root rotation (0,180,0), mesh data already facing +Z.
+        // Composing gives props heading + 180 + 180 = heading, and near grounds 180 + 0 = 180,
+        // so both end up correct. Replacing (the original code) could only ever fix one of them.
+        public const float import_yaw_fix_degrees = 180f;
+
+        // The rotation a placed prefab instance gets: our yaw (the prop's heading plus the import
+        // fix) applied ON TOP OF the rotation the FBX itself was imported with.
+        public static Quaternion placed_rotation(GameObject prefab, float heading_degrees)
+        {
+            Quaternion imported = prefab != null ? prefab.transform.localRotation : Quaternion.identity;
+            return Quaternion.Euler(0f, heading_degrees + import_yaw_fix_degrees, 0f) * imported;
+        }
 
         // Unity CLI (Phase 5):
         //   unity command script eval 'return SunPath.EditorTools.ProjectBuilder.build_all();' --timeout 900
@@ -352,7 +368,7 @@ namespace SunPath.EditorTools
             near_ground.name = "NearGround";
             near_ground.transform.SetParent(root.transform, false);
             near_ground.transform.localPosition = Vector3.zero;
-            near_ground.transform.localRotation = Quaternion.Euler(0f, import_yaw_fix_degrees, 0f);
+            near_ground.transform.localRotation = placed_rotation(near_ground_prefab, 0f);
             foreach (Transform child in near_ground.GetComponentsInChildren<Transform>(true))
             {
                 if (child.name.StartsWith("Compass")) child.gameObject.SetActive(false);   // orientation check arrows
@@ -370,7 +386,7 @@ namespace SunPath.EditorTools
                 instance.name = prop.model + "_" + placed;
                 instance.transform.SetParent(props_root.transform, false);
                 instance.transform.localPosition = prop.unity_position;
-                instance.transform.localRotation = Quaternion.Euler(0f, prop.heading + import_yaw_fix_degrees, 0f);
+                instance.transform.localRotation = placed_rotation(prefab, prop.heading);
                 instance.transform.localScale = prop.unity_scale;
                 prepare_static(instance, model_material);
                 placed++;

@@ -25,7 +25,7 @@ Update this table (and commit it) every time a gate passes.
 | # | Phase | Gate (how we know it is done) | Status |
 |---|-------|-------------------------------|--------|
 | 0 | Data and web prototype (Python bake pipeline, 5 places incl. the Chennai collage, model library) | Web prototype runs; `unity_export/` and `unity_kit/` exist in the zip | ✅ Done |
-| 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ⬜ Not started |
+| 1 | Unity CLI, Editor connection and repository baseline | `unity doctor` ok; `unity command editor status` answers for `~/Sun Path`; Android build support installed; CLI versions recorded | ✅ Done |
 | 2 | Configure the project with the Unity CLI: Cardboard calibration fork, XR, player settings, layer, URP, Gradle, TMP, build profile | `ProjectSettingsTests` all pass (`unity command test run`); CLI read-back checks | ⬜ Not started |
 | 3 | Import Sun Path data (copy) with automatic import rules | `DataImportTests` all pass (incl. orientation) | ⬜ Not started |
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ⬜ Not started |
@@ -615,7 +615,22 @@ package did not start: `unity pipeline editors` shows each way to reach an Edito
 `unity pipeline install --project-path "$P"`. Exit 3 → `unity auth login`. Licence problems in
 `unity doctor` → open Unity Hub once and sign in. A command blocked by a dialog → §7.3.
 
-**Log:** CLI version … · Pipeline version … · Editor used (GUI/headless) …
+**Log:** Passed 23 November 2026. Unity CLI **1.0.0** (not the beta.15 of §7.1; all commands used
+here exist — `unity commands --format json` saved to `Logs/cli/unity-commands.json`, 48 command
+groups in `Logs/cli/command-groups.txt`). Pipeline package **1.0.1**, port **7800**. Editor used:
+the user's **GUI Editor** already open on `~/Sun Path` (`unity status` → ready, pid 37992;
+`unity command editor status` → `/Users/rajiv/Sun Path`, 6000.0.85f1, role main). `unity doctor`:
+every check passes except `auth-keychain` = **warn** (`DOCTOR_CHECK_AUTH_KEYCHAIN_DENIED`: doctor's
+own keychain probe was denied) — not a real licence problem: `unity auth status` answers
+"Signed in as Rajiv Sah", and the 6000.0.85f1 arm64 Editor is listed with modules Android,
+Android SDK & NDK Tools, OpenJDK, so no `install-modules` run was needed.
+`Logs/cli/build-targets.json`: Android `"isInstalled": true`. `unity recompile` exit **0**,
+`console get --level error` empty (0 errors, 0 warnings). Repository: `Claude outputs/` moved to
+`~/SunPathData/claude-outputs-23nov`, Git LFS initialised, `.DS_Store` added to `.gitignore`
+(`/[Bb]uilds/` and `/[Ll]ogs/` were already ignored, so no change was needed there), baseline
+committed as `ff97d03`, branch `port/unity-cardboard` created and clean. Data was already unpacked
+at `~/SunPathData/mexico_overlook` (identical plan file), so the `unzip` of step 4 was skipped;
+the plan was copied to `Docs/IMPLEMENTATION_PLAN.md`.
 
 ---
 

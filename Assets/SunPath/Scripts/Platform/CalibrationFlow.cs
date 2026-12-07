@@ -108,8 +108,8 @@ namespace SunPath.Platform
 
         public static string summary()
         {
-            if (!has_saved_calibration) return "not calibrated: using the phone's own DPI (" + Screen.dpi.ToString("0") + ")";
-            return "X " + PlayerPrefs.GetFloat(saved_x_key).ToString("0.0") + " dpi · Y " + PlayerPrefs.GetFloat(saved_y_key).ToString("0.0") + " dpi (saved)";
+            if (!has_saved_calibration) return Localization.format("calibration.not_calibrated", Localization.number(Screen.dpi, "0"));
+            return Localization.format("calibration.saved", Localization.number(PlayerPrefs.GetFloat(saved_x_key)), Localization.number(PlayerPrefs.GetFloat(saved_y_key)));
         }
 
         // The fork puts DisableVR (and DontDestroyOnLoad) on each ruler scene's Main Camera, so the

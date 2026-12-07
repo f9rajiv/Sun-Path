@@ -64,6 +64,10 @@ namespace SunPath
             if (text != null) text.text = label;
         }
 
+        // What the button says right now (used by the tests; the text component itself lives in
+        // TextMeshPro, which the PlayMode test assembly does not reference).
+        public string label_shown => text != null ? text.text : "";
+
         public override void on_gaze_enter() { hovered = true; }
         public override void on_gaze_exit() { hovered = false; }
 

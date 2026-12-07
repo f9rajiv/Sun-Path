@@ -13,12 +13,17 @@ Shader "SunPath/UnlitColor"
         _size ("Panel size in metres (x, y)", Vector) = (0.19, 0.07, 0, 0)
         _corner_radius ("Corner radius (m)", Float) = 0.016
         _border_width ("Border width (m)", Float) = 0.0016
+        // The menu panels sit below the horizon with nothing in front of them and keep LEqual.
+        // The info card floats at reading distance, where a tree or the classmate figure can be
+        // nearer than it is, so its own material sets Always and the card stays readable.
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("ZTest", Float) = 4
     }
     SubShader
     {
         Tags { "RenderType" = "Transparent" "Queue" = "Geometry+20" "IgnoreProjector" = "True" }
         Cull Off
         ZWrite Off
+        ZTest [_ZTest]
         Blend SrcAlpha OneMinusSrcAlpha
 
         Pass

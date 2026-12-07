@@ -57,7 +57,8 @@ namespace SunPath
         {
             AppState state = AppState.get();
             if (sky == null || !sky.has_place || state == null) return;
-            if (state.show_sun_path != shown) set_shown(state.show_sun_path);
+            bool wanted_visible = state.show_sun_path && !AppState.card_is_open;
+            if (wanted_visible != shown) set_shown(wanted_visible);
             SunPosition.Place place = sky.location.place();
             string key = sky.location.location.key + "|" + state.day_of_year + "|" + SunPosition.utc_offset_hours(place, state.day_of_year);
             if (key == built_key) return;

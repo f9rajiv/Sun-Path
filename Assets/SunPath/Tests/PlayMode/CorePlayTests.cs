@@ -15,6 +15,46 @@ namespace SunPath.Tests
 {
     public class CorePlayTests
     {
+        // These tests read button names and toast texts, so they run in English whatever the
+        // tester's phone or PlayerPrefs say (Phase 7b).
+        string language_before;
+
+        [SetUp]
+        public void use_english()
+        {
+            language_before = Localization.active_language;
+            Localization.set_language(Localization.english);
+        }
+
+        [TearDown]
+        public void restore_language()
+        {
+            Localization.set_language(language_before);
+        }
+
+        // The menu's own buttons. The info card has its own ("Card button …"), which are not part
+        // of the menu's count.
+        static GazeButton[] menu_buttons()
+        {
+            var hub = Object.FindFirstObjectByType<HubMenu>();
+            Assert.NotNull(hub, "HubMenu");
+            return hub.GetComponentsInChildren<GazeButton>(true);
+        }
+
+        static InfoCard card()
+        {
+            var found = Object.FindFirstObjectByType<InfoCard>();
+            Assert.NotNull(found, "InfoCard");
+            return found;
+        }
+
+        static IEnumerator close_any_card()
+        {
+            InfoCard open_card = Object.FindFirstObjectByType<InfoCard>();
+            if (open_card != null && open_card.is_open) open_card.close();
+            yield return null;
+        }
+
         static IEnumerator wait_until_loaded(PlaceLoader loader, string key, float seconds = 60f)
         {
             float give_up = Time.realtimeSinceStartup + seconds;
@@ -84,8 +124,8 @@ namespace SunPath.Tests
             yield return open_core();
             var loader = Object.FindFirstObjectByType<PlaceLoader>();
             yield return wait_until_loaded(loader, PlaceCatalog.keys[0]);
-            GazeButton[] buttons = Object.FindObjectsByType<GazeButton>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            Assert.AreEqual(5 + PlaceCatalog.keys.Length + 4 + 6, buttons.Length, "main page: time, places, toggles (no place sub-menus); settings page: 6");
+            GazeButton[] buttons = menu_buttons();
+            Assert.AreEqual(5 + PlaceCatalog.keys.Length + 5 + 8, buttons.Length, "main page: time, places, toggles incl. Info; settings page: 8 incl. Language and Credits");
 
             AppState.get().day_of_year = 80;   // equinox: the sun sets everywhere (no midnight sun)
             GazeButton sunset = buttons.First(button => button.name == "Button Sunset");
@@ -106,7 +146,7 @@ namespace SunPath.Tests
         }
         static GazeButton button(string name)
         {
-            GazeButton[] buttons = Object.FindObjectsByType<GazeButton>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            GazeButton[] buttons = menu_buttons();
             GazeButton found = buttons.FirstOrDefault(candidate => candidate.name == "Button " + name);
             Assert.NotNull(found, "menu button '" + name + "'");
             return found;
@@ -175,6 +215,8 @@ namespace SunPath.Tests
                 yield return wait_until_loaded(loader, "everest");
                 yield return null;   // PlaceLoader.Start shows the toast right after the place is loaded
                 yield return null;
+                Assert.IsFalse(card().is_open && !card().is_place_mode,
+                    "coming back from the rulers must not reopen the start card (Phase 7b)");
                 Assert.AreEqual(80, AppState.get().day_of_year, "date kept");
                 Assert.AreEqual(9 * 60f, AppState.get().local_minutes, 0.01f, "time kept");
                 Assert.IsTrue(PlayerPrefs.HasKey("SavedXDPI") && PlayerPrefs.HasKey("SavedYDPI"), "the rulers saved both DPI values");
@@ -194,6 +236,78 @@ namespace SunPath.Tests
                 }
                 PlayerPrefs.Save();
             }
+        }
+
+        // ---------------------------------------------------------------- Phase 7b: the card
+
+        [UnityTest]
+        public IEnumerator start_card_opens_with_the_title_and_the_team()
+        {
+            yield return open_core();
+            var loader = Object.FindFirstObjectByType<PlaceLoader>();
+            yield return wait_until_loaded(loader, PlaceCatalog.keys[0]);
+
+            InfoCard start_card = card();
+            Assert.IsTrue(start_card.is_open, "the start card opens by itself");
+            Assert.IsFalse(start_card.is_place_mode, "it is the start card, not a place card");
+            Assert.AreEqual(InfoCard.welcome_page, start_card.page);
+            StringAssert.Contains("Sun around the Globe", start_card.title_shown);
+            foreach (string name in new[] { "Rajiv Ranjan Sah", "Héctor Miranda García", "Kopperumdevi Pugazhendhi" })
+                StringAssert.Contains(name, start_card.credits_shown);
+
+            // Closing the start card hands over to the place card that was waiting behind it
+            // (PlaceLoader asked for it while the start card was still open).
+            start_card.close();
+            yield return null;
+            Assert.IsTrue(start_card.is_place_mode, "the place card waits until the start card closes");
+            start_card.close();
+            yield return null;
+            Assert.IsFalse(start_card.is_open, "Close hides the card");
+
+            button("Info").on_press();
+            yield return null;
+            Assert.IsTrue(start_card.is_open, "Info reopens the card");
+            Assert.AreEqual(InfoCard.first_info_page, start_card.page, "Info opens page 1");
+        }
+
+        [UnityTest]
+        public IEnumerator language_button_switches_every_menu_text()
+        {
+            yield return open_core();
+            var loader = Object.FindFirstObjectByType<PlaceLoader>();
+            yield return wait_until_loaded(loader, PlaceCatalog.keys[0]);
+            yield return close_any_card();
+
+            GazeButton sunrise = button("Sunrise");
+            Assert.AreEqual("Sunrise", sunrise.label_shown);
+            GazeButton language = menu_buttons().First(candidate => candidate.name.StartsWith("Button Kieli"));
+            language.on_press();
+            yield return null;
+            Assert.AreEqual("Auringonnousu", sunrise.label_shown, "Finnish");
+            language.on_press();
+            yield return null;
+            Assert.AreEqual("Sunrise", sunrise.label_shown, "back to English");
+        }
+
+        [UnityTest]
+        public IEnumerator chennai_shows_its_place_card()
+        {
+            yield return open_core();
+            var loader = Object.FindFirstObjectByType<PlaceLoader>();
+            yield return wait_until_loaded(loader, PlaceCatalog.keys[0]);
+            yield return close_any_card();
+
+            loader.switch_to("chennai");
+            yield return wait_until_loaded(loader, "chennai");
+            yield return null;
+
+            InfoCard place_card = card();
+            Assert.IsTrue(place_card.is_open, "arriving at a place opens its card");
+            Assert.IsTrue(place_card.is_place_mode, "in place mode");
+            Assert.AreEqual("chennai", place_card.shown_place);
+            StringAssert.Contains("CHENNAI", place_card.title_shown);
+            StringAssert.Contains("13", place_card.title_shown, "its latitude");
+            Assert.IsNotEmpty(place_card.body_shown, "noon height, daylight and a comparison");
         }
     }
 }

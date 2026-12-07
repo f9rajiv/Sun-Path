@@ -8,6 +8,23 @@ namespace SunPath.Tests
 {
     public class SunMathTests
     {
+        // text_helpers() and the season names read localized texts, so this fixture runs in
+        // English whatever language is saved in PlayerPrefs (Phase 7b).
+        string language_before;
+
+        [SetUp]
+        public void use_english()
+        {
+            language_before = Localization.active_language;
+            Localization.set_language(Localization.english);
+        }
+
+        [TearDown]
+        public void restore_language()
+        {
+            Localization.set_language(language_before);
+        }
+
         struct Reference
         {
             public string name;

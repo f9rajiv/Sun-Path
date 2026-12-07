@@ -15,14 +15,24 @@ namespace SunPath
 
         readonly List<GameObject> labels = new List<GameObject>();
         bool shown = true;
+        LocationFile built_from;
+
+        void OnEnable() { Localization.language_changed += rebuild_for_language; }
+        void OnDisable() { Localization.language_changed -= rebuild_for_language; }
+
+        void rebuild_for_language()
+        {
+            if (built_from != null) build(built_from);
+        }
 
         public void build(LocationFile location)
         {
+            built_from = location;
             clear();
             if (location == null || location.landmarks == null) return;
             foreach (Landmark landmark in location.landmarks) labels.Add(create(landmark));
             AppState state = AppState.get();
-            set_shown(state == null || state.show_labels);
+            set_shown((state == null || state.show_labels) && !AppState.card_is_open);
         }
 
         public void clear()
@@ -39,7 +49,9 @@ namespace SunPath
         void Update()
         {
             AppState state = AppState.get();
-            if (state != null && state.show_labels != shown) set_shown(state.show_labels);
+            if (state == null) return;
+            bool wanted = state.show_labels && !AppState.card_is_open;
+            if (wanted != shown) set_shown(wanted);
         }
 
         void set_shown(bool value)
@@ -55,7 +67,7 @@ namespace SunPath
             text.enableAutoSizing = false;
             text.fontSize = 10f;
             text.fontStyle = FontStyles.Bold;
-            text.text = landmark.name + "\n<size=65%>" + SunTimes.distance_label(landmark.distance_km) + "</size>";
+            text.text = Localization.landmark(landmark.name) + "\n<size=65%>" + SunTimes.distance_label(landmark.distance_km) + "</size>";
             text.ForceMeshUpdate();
             float height_at_unit_scale = Mathf.Max(text.textBounds.size.y, 0.001f);
             float wanted_height = distance_m * Mathf.Tan(label_height_degrees * Mathf.Deg2Rad);

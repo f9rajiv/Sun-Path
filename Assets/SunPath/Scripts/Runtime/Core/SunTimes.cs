@@ -15,17 +15,26 @@ namespace SunPath
         public struct Season
         {
             public int day;
-            public string name;
-            public string short_name;    // for the menu button, e.g. "20 Mar"
+            public int index;                                              // into season_name / season_short
+            public string name => from_list("season_name", index);         // "21 June (solstice)"
+            public string short_name => from_list("season_short", index);  // "21 Jun", for the menu button
         }
 
+        // The names come from the localized lists season_name / season_short, by the same index
+        // (Phase 7b); in English they read exactly as before.
         public static readonly Season[] seasons =
         {
-            new Season { day = SunPosition.day_of_year(3, 20), name = "20 March (equinox)", short_name = "20 Mar" },
-            new Season { day = SunPosition.day_of_year(6, 21), name = "21 June (solstice)", short_name = "21 Jun" },
-            new Season { day = SunPosition.day_of_year(9, 23), name = "23 September (equinox)", short_name = "23 Sep" },
-            new Season { day = SunPosition.day_of_year(12, 21), name = "21 December (solstice)", short_name = "21 Dec" },
+            new Season { day = SunPosition.day_of_year(3, 20), index = 0 },
+            new Season { day = SunPosition.day_of_year(6, 21), index = 1 },
+            new Season { day = SunPosition.day_of_year(9, 23), index = 2 },
+            new Season { day = SunPosition.day_of_year(12, 21), index = 3 },
         };
+
+        static string from_list(string list_key, int index)
+        {
+            string[] names = Localization.list(list_key);
+            return index >= 0 && index < names.Length ? names[index] : "";
+        }
 
         // Degrees the sun stands above the horizon line at that moment (negative = hidden).
         public static float clearance(SunPosition.Place place, Func<float, float> horizon_at, int day, float minutes)
@@ -141,30 +150,26 @@ namespace SunPath
         // "18 h 52 min"
         public static string duration(float minutes)
         {
-            int total = Mathf.RoundToInt(minutes);
-            return (total / 60) + " h " + (total % 60) + " min";
+            return Localization.duration(minutes);
         }
-
-        static readonly string[] compass_points = { "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW" };
 
         public static string compass(float azimuth_degrees)
         {
-            int index = Mathf.RoundToInt(Mathf.Repeat(azimuth_degrees, 360f) / 22.5f) % 16;
-            return compass_points[index];
+            return Localization.compass_short(azimuth_degrees);
         }
 
-        // "18 Nov"
+        // "18 Nov" in English, "18.11." in Finnish
         public static string date_label(int day)
         {
-            return new DateTime(SunPosition.calendar_year, 1, 1).AddDays(day - 1).ToString("d MMM", CultureInfo.InvariantCulture);
+            return Localization.date(day);
         }
 
         // Same wording as the web labels: "400 m away", "5.6 km away", "17 km away".
         public static string distance_label(float distance_km)
         {
-            if (distance_km < 1f) return Mathf.Max(50f, Mathf.Round(distance_km * 10f) * 100f).ToString("0", CultureInfo.InvariantCulture) + " m away";
-            if (distance_km < 10f) return distance_km.ToString("0.0", CultureInfo.InvariantCulture) + " km away";
-            return Mathf.Round(distance_km).ToString("0", CultureInfo.InvariantCulture) + " km away";
+            if (distance_km < 1f) return Localization.format("format.distance_m", Localization.number(Mathf.Max(50f, Mathf.Round(distance_km * 10f) * 100f), "0"));
+            if (distance_km < 10f) return Localization.format("format.distance_km", Localization.number(distance_km, "0.0"));
+            return Localization.format("format.distance_km", Localization.number(Mathf.Round(distance_km), "0"));
         }
     }
 }

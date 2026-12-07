@@ -78,7 +78,7 @@ namespace SunPath
             if (toast != null && state != null)
             {
                 SunPosition.SunSky sun = sky.current_sun;
-                toast.show(SunTimes.clock(state.local_minutes) + ": the sun is " + sun.elevation_degrees.ToString("0.0") + "° high, in the " + SunTimes.compass(sun.azimuth_degrees) + ".");
+                toast.show(Localization.format("toast.carry", SunTimes.clock(state.local_minutes), Localization.number(sun.elevation_degrees), Localization.compass_phrase(sun.azimuth_degrees)));
             }
         }
     }

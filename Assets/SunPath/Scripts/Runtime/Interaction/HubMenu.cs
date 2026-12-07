@@ -47,6 +47,9 @@ namespace SunPath
         Transform settings_page;
         TextMeshPro status_text;
         GazeButton labels_button, sun_path_button, dpi_button, calibrate_button, reset_button, season_button;
+        public InfoCard info_card;                                                   // Info and Credits (Phase 7b)
+        readonly System.Collections.Generic.List<(GazeButton button, string key)> localized_buttons
+            = new System.Collections.Generic.List<(GazeButton, string)>();
         float hub_azimuth;
         bool visible;
         bool settings_open;
@@ -56,6 +59,9 @@ namespace SunPath
         bool leaving_for_rulers;
 
         public bool is_settings_open => settings_open;
+
+        void OnEnable() { Localization.language_changed += refresh_labels; }
+        void OnDisable() { Localization.language_changed -= refresh_labels; }
 
         void Start()
         {
@@ -92,53 +98,53 @@ namespace SunPath
             // ---- Main page
             GazeButton[] times = add_row(main_page, 0, new (string, System.Action, System.Func<bool>)[]
             {
-                ("Sunrise", () => time_controller.sunrise(), null),
-                ("Midday", () => time_controller.midday(), null),
-                ("Sunset", () => time_controller.sunset(), null),
-                ("Night", () => time_controller.night(), null),
-                ("Season ›", () => time_controller.next_season(), null),
+                ("menu.sunrise", () => time_controller.sunrise(), null),
+                ("menu.midday", () => time_controller.midday(), null),
+                ("menu.sunset", () => time_controller.sunset(), null),
+                ("menu.night", () => time_controller.night(), null),
+                ("menu.season", () => time_controller.next_season(), null),
             });
             season_button = times[4];   // its label is kept up to date in update_status()
             add_place_row(main_page, 1);
             GazeButton[] toggles = add_row(main_page, 2, new (string, System.Action, System.Func<bool>)[]
             {
-                ("Labels: on", () => toggle_labels(), null),
-                ("Sun path: on", () => toggle_sun_path(), null),
-                ("Recenter", () => StartCoroutine(recenter()), null),
-                ("Settings ›", () => show_settings(true), null),
+                ("menu.labels_on", () => toggle_labels(), null),
+                ("menu.sun_path_on", () => toggle_sun_path(), null),
+                ("menu.recenter", () => StartCoroutine(recenter()), null),
+                ("menu.info", () => open_info(), null),
+                ("menu.settings", () => show_settings(true), null),
             });
             labels_button = toggles[0];
             sun_path_button = toggles[1];
-            AppState state = AppState.get();
-            if (state != null)
-            {
-                labels_button.set_label(state.show_labels ? "Labels: on" : "Labels: off");
-                sun_path_button.set_label(state.show_sun_path ? "Sun path: on" : "Sun path: off");
-            }
 
             // ---- Settings page (screen calibration of the Cardboard fork)
             GazeButton[] calibration = add_row(settings_page, 0, new (string, System.Action, System.Func<bool>)[]
             {
-                ("Calibrate screen", () => press_calibrate(), null),
-                ("DPI: calibrated", () => toggle_dpi(), null),
-                ("Scan viewer QR", () => PlatformHooks.scan_viewer?.Invoke(), null),
+                ("menu.calibrate", () => press_calibrate(), null),
+                ("menu.dpi_calibrated", () => toggle_dpi(), null),
+                ("menu.scan_qr", () => PlatformHooks.scan_viewer?.Invoke(), null),
             });
             calibrate_button = calibration[0];
             dpi_button = calibration[1];
             GazeButton[] more = add_row(settings_page, 1, new (string, System.Action, System.Func<bool>)[]
             {
-                ("Reset calibration", () => press_reset(), null),
-                ("Performance tour", () => start_tour(), null),
-                ("‹ Back", () => show_settings(false), null),
+                ("menu.reset", () => press_reset(), null),
+                ("menu.tour", () => start_tour(), null),
+                ("menu.back", () => show_settings(false), null),
             });
             reset_button = more[0];
+            add_row(settings_page, 2, new (string, System.Action, System.Func<bool>)[]
+            {
+                ("menu.language", () => Localization.toggle_language(), null),
+                ("menu.credits", () => open_credits(), null),
+            });
             if (!TourRunner.available || tour_runner == null) more[1].gameObject.SetActive(false);
-            if (PlatformHooks.get_dpi_scaling != null) dpi_button.set_label(PlatformHooks.get_dpi_scaling() ? "DPI: calibrated" : "DPI: original");
             if (PlatformHooks.open_calibration == null) calibrate_button.gameObject.SetActive(false);
             if (PlatformHooks.set_dpi_scaling == null) dpi_button.gameObject.SetActive(false);
             if (PlatformHooks.scan_viewer == null) calibration[2].gameObject.SetActive(false);
             if (PlatformHooks.reset_calibration == null) reset_button.gameObject.SetActive(false);
 
+            refresh_state_labels();
             show_settings(false);
         }
 
@@ -150,25 +156,68 @@ namespace SunPath
             for (int index = 0; index < PlaceCatalog.keys.Length; index++)
             {
                 string key = PlaceCatalog.keys[index];
-                items[index] = (PlaceCatalog.title(key), () => place_loader.switch_to(key), () => current_place() == key);
+                items[index] = ("place.title." + key, () => place_loader.switch_to(key), () => current_place() == key);
             }
             add_row(page, row, items);
         }
 
-        GazeButton[] add_row(Transform page, int row, (string label, System.Action action, System.Func<bool> selected)[] items)
+        // Items carry a strings-file KEY, not a text (Phase 7b). The GameObject is named with the
+        // English text, so object names - and the tests that look buttons up by name - never
+        // depend on the chosen language.
+        GazeButton[] add_row(Transform page, int row, (string key, System.Action action, System.Func<bool> selected)[] items)
         {
             var buttons = new GazeButton[items.Length];
             float start = -(items.Length - 1) * 0.5f * column_spacing_m;
             for (int index = 0; index < items.Length; index++)
             {
-                var holder = new GameObject("Button " + items[index].label);
+                string key = items[index].key;
+                string english = Localization.text_in(key, Localization.english) ?? key;
+                var holder = new GameObject("Button " + english.Replace("\n", " "));
                 holder.transform.SetParent(page, false);
                 holder.transform.localPosition = new Vector3(start + index * column_spacing_m, -row * row_spacing_m, 0f);
                 GazeButton button = holder.AddComponent<GazeButton>();
-                button.build(items[index].label, new Vector2(button_width_m, button_height_m), panel_material, items[index].action, items[index].selected);
+                button.build(Localization.text(key), new Vector2(button_width_m, button_height_m), panel_material, items[index].action, items[index].selected);
                 buttons[index] = button;
+                localized_buttons.Add((button, key));
             }
             return buttons;
+        }
+
+        // Every label again in the current language; the buttons whose text depends on state
+        // (toggles, DPI, the armed confirmations, the season step) set their own text afterwards.
+        void refresh_labels()
+        {
+            foreach ((GazeButton button, string key) in localized_buttons)
+            {
+                if (button != null) button.set_label(Localization.text(key));
+            }
+            refresh_state_labels();
+            status_timer = 0f;
+        }
+
+        void refresh_state_labels()
+        {
+            AppState state = AppState.get();
+            if (state != null)
+            {
+                if (labels_button != null) labels_button.set_label(Localization.text(state.show_labels ? "menu.labels_on" : "menu.labels_off"));
+                if (sun_path_button != null) sun_path_button.set_label(Localization.text(state.show_sun_path ? "menu.sun_path_on" : "menu.sun_path_off"));
+            }
+            if (dpi_button != null && PlatformHooks.get_dpi_scaling != null)
+                dpi_button.set_label(Localization.text(PlatformHooks.get_dpi_scaling() ? "menu.dpi_calibrated" : "menu.dpi_original"));
+            disarm_confirmations();
+        }
+
+        void open_info()
+        {
+            if (info_card != null) info_card.open_page(InfoCard.first_info_page);
+        }
+
+        void open_credits()
+        {
+            if (info_card == null) return;
+            show_settings(false);
+            info_card.open_page(InfoCard.welcome_page);
         }
 
         public void show_settings(bool open)
@@ -185,7 +234,7 @@ namespace SunPath
             AppState state = AppState.get();
             if (state == null) return;
             state.show_labels = !state.show_labels;
-            labels_button.set_label(state.show_labels ? "Labels: on" : "Labels: off");
+            labels_button.set_label(Localization.text(state.show_labels ? "menu.labels_on" : "menu.labels_off"));
         }
 
         void toggle_sun_path()
@@ -193,7 +242,7 @@ namespace SunPath
             AppState state = AppState.get();
             if (state == null) return;
             state.show_sun_path = !state.show_sun_path;
-            sun_path_button.set_label(state.show_sun_path ? "Sun path: on" : "Sun path: off");
+            sun_path_button.set_label(Localization.text(state.show_sun_path ? "menu.sun_path_on" : "menu.sun_path_off"));
         }
 
         void toggle_dpi()
@@ -201,7 +250,7 @@ namespace SunPath
             if (PlatformHooks.get_dpi_scaling == null || PlatformHooks.set_dpi_scaling == null) return;
             bool enabled = !PlatformHooks.get_dpi_scaling();
             PlatformHooks.set_dpi_scaling(enabled);
-            dpi_button.set_label(enabled ? "DPI: calibrated" : "DPI: original");
+            dpi_button.set_label(Localization.text(enabled ? "menu.dpi_calibrated" : "menu.dpi_original"));
             status_timer = 0f;
         }
 
@@ -212,8 +261,8 @@ namespace SunPath
             if (Time.unscaledTime > calibrate_armed_until)
             {
                 calibrate_armed_until = Time.unscaledTime + confirm_seconds;
-                calibrate_button.set_label("Press again: rulers");
-                say("Screen calibration\nPress again to open the rulers.\nYou will take the phone out of the viewer.", confirm_seconds);
+                calibrate_button.set_label(Localization.text("menu.calibrate_confirm"));
+                say(Localization.text("toast.calibrate_confirm"), confirm_seconds);
                 return;
             }
             StartCoroutine(leave_for_rulers());
@@ -223,7 +272,7 @@ namespace SunPath
         {
             leaving_for_rulers = true;
             disarm_confirmations();
-            say("Take the phone out of the viewer.\nThe rulers open in a moment.", leave_vr_delay_seconds + 1f);
+            say(Localization.text("toast.leave_vr"), leave_vr_delay_seconds + 1f);
             yield return new WaitForSecondsRealtime(leave_vr_delay_seconds);
             if (place_loader != null && place_loader.fader != null) yield return place_loader.fader.fade_to(1f, 0.3f);
             Debug.Log("SUNPATH_CALIBRATION opening the rulers from the menu");
@@ -236,12 +285,12 @@ namespace SunPath
             if (Time.unscaledTime > reset_armed_until)
             {
                 reset_armed_until = Time.unscaledTime + confirm_seconds;
-                reset_button.set_label("Press again: reset");
+                reset_button.set_label(Localization.text("menu.reset_confirm"));
                 return;
             }
             PlatformHooks.reset_calibration();
             disarm_confirmations();
-            say("Calibration reset\nThe phone's own DPI is used now.\nThe rulers open at the next start.", 5f);
+            say(Localization.text("toast.reset_done"), 5f);
             status_timer = 0f;
         }
 
@@ -256,8 +305,8 @@ namespace SunPath
         {
             calibrate_armed_until = 0f;
             reset_armed_until = 0f;
-            if (calibrate_button != null) calibrate_button.set_label("Calibrate screen");
-            if (reset_button != null) reset_button.set_label("Reset calibration");
+            if (calibrate_button != null) calibrate_button.set_label(Localization.text("menu.calibrate"));
+            if (reset_button != null) reset_button.set_label(Localization.text("menu.reset"));
         }
 
         void start_tour()
@@ -312,9 +361,10 @@ namespace SunPath
 
         void update_settings_status()
         {
-            string summary = PlatformHooks.calibration_summary != null ? PlatformHooks.calibration_summary() : "not available in the Editor";
-            string scaling = PlatformHooks.get_dpi_scaling == null ? "" : PlatformHooks.get_dpi_scaling() ? "  ·  using calibrated DPI" : "  ·  using the phone's own DPI";
-            status_text.text = "<b>SCREEN CALIBRATION</b>\n" + summary + scaling;
+            string summary = PlatformHooks.calibration_summary != null ? PlatformHooks.calibration_summary() : Localization.text("settings.not_available");
+            string scaling = PlatformHooks.get_dpi_scaling == null ? ""
+                : "  ·  " + Localization.text(PlatformHooks.get_dpi_scaling() ? "settings.using_calibrated" : "settings.using_original");
+            status_text.text = "<b>" + Localization.text("settings.title") + "</b>\n" + summary + scaling;
         }
 
         void update_status()
@@ -323,15 +373,16 @@ namespace SunPath
             if (state == null || sky == null || !sky.has_place) return;
             LocationFile location = sky.location;
             float latitude = location.viewpoint.latitude;
-            string hemisphere = latitude >= 0f ? "N" : "S";
+            string hemisphere = Localization.text(latitude >= 0f ? "status.north" : "status.south");
             SunPosition.SunSky sun = sky.current_sun;
             status_text.text =
-                "<b>" + PlaceCatalog.title(state.place_key).ToUpperInvariant() + "</b> · " + Mathf.Abs(latitude).ToString("0.0") + "°" + hemisphere +
-                "    <size=80%>since " + SunTimes.current_season(state.day_of_year).name + "</size>\n" +
+                "<b>" + PlaceCatalog.title(state.place_key).ToUpperInvariant() + "</b> · " + Localization.number(Mathf.Abs(latitude)) + "° " + hemisphere +
+                "    <size=80%>" + Localization.format("status.since", SunTimes.current_season(state.day_of_year).name) + "</size>\n" +
                 SunTimes.date_label(state.day_of_year) + " · " + SunTimes.clock(state.local_minutes) + " " + PlaceCatalog.zone_name(state.place_key, location, state.day_of_year) +
-                "    sun " + sun.elevation_degrees.ToString("0.0") + "°  " + Mathf.RoundToInt(sun.azimuth_degrees) + "° " + SunTimes.compass(sun.azimuth_degrees);
+                "    " + Localization.text("status.sun") + " " + Localization.number(sun.elevation_degrees) + "°  " +
+                Localization.number(Mathf.RoundToInt(sun.azimuth_degrees), "0") + "° " + SunTimes.compass(sun.azimuth_degrees);
             if (season_button != null)
-                season_button.set_label("Season ›\n<size=80%>" + SunTimes.season_step_label(state.day_of_year) + "</size>");
+                season_button.set_label(Localization.text("menu.season") + "\n<size=80%>" + SunTimes.season_step_label(state.day_of_year) + "</size>");
         }
     }
 }

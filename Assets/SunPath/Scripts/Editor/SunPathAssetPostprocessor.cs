@@ -15,7 +15,7 @@ namespace SunPath.EditorTools
 {
     public class SunPathAssetPostprocessor : AssetPostprocessor
     {
-        const uint version = 1;
+        const uint version = 2;   // 2: the Frugal VR @ Oulu logo rule (Phase 7b)
 
         public override uint GetVersion() => version;
 
@@ -27,6 +27,7 @@ namespace SunPath.EditorTools
             var importer = (TextureImporter)assetImporter;
             if (is_strip_texture(assetPath)) configure_strip(importer, Path.GetFileNameWithoutExtension(assetPath));
             else if (assetPath == SunPathPaths.hour_atlas) configure_hour_atlas(importer);
+            else if (assetPath == SunPathPaths.logo) configure_logo(importer);
         }
 
         static void configure_strip(TextureImporter importer, string file_name)
@@ -55,6 +56,27 @@ namespace SunPath.EditorTools
         }
 
         static void configure_hour_atlas(TextureImporter importer)
+        {
+            importer.textureType = TextureImporterType.Default;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.sRGBTexture = true;
+            importer.alphaSource = TextureImporterAlphaSource.FromInput;
+            importer.alphaIsTransparency = true;
+            importer.mipmapEnabled = true;
+            importer.maxTextureSize = 1024;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            TextureImporterPlatformSettings android = importer.GetPlatformTextureSettings("Android");
+            android.overridden = true;
+            android.maxTextureSize = 1024;
+            android.format = TextureImporterFormat.RGBA32;
+            importer.SetPlatformTextureSettings(android);
+        }
+
+        // The start card's logo (Phase 7b): drawn as it is, so no compression artefacts and no
+        // resizing of a wordmark; RGBA32 on Android for the same reason.
+        static void configure_logo(TextureImporter importer)
         {
             importer.textureType = TextureImporterType.Default;
             importer.npotScale = TextureImporterNPOTScale.None;

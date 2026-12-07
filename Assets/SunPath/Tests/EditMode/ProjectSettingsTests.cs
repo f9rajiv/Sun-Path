@@ -79,7 +79,7 @@ namespace SunPath.Tests
         [Test]
         public void player_settings_match_the_reference()
         {
-            Assert.AreEqual("Sun Path", PlayerSettings.productName, "product name");
+            Assert.AreEqual("Sun around the Globe", PlayerSettings.productName, "product name (team decision, 7 Dec 2026)");
             Assert.AreEqual("University of Oulu", PlayerSettings.companyName, "company name");
             Assert.AreEqual("fi.oulu.sunpath", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), "package name");
             Assert.AreEqual(ColorSpace.Linear, PlayerSettings.colorSpace, "colour space");

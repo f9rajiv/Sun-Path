@@ -20,6 +20,7 @@ namespace SunPath
         public TargetHint hint;
         public Transform camera_rig;      // parent of the Main Camera; we rotate this, never the camera
         public Transform head;            // the Main Camera
+        public InfoCard info_card;        // the place explanation shown on arrival (Phase 7b)
 
         public string loaded_key { get; private set; } = "";
         public bool is_busy { get; private set; }
@@ -34,7 +35,7 @@ namespace SunPath
             if (back_from_rulers && toast != null)
             {
                 string summary = PlatformHooks.calibration_summary != null ? PlatformHooks.calibration_summary() : "";
-                toast.show("Screen calibrated\n" + summary, 6f);
+                toast.show(Localization.text("toast.calibrated") + "\n" + summary, 6f);
             }
         }
 
@@ -88,10 +89,18 @@ namespace SunPath
             yield return Resources.UnloadUnusedAssets();   // frees the previous place's strip textures
             if (fader != null) yield return fader.fade_to(0f, 0.35f);
 
-            LocationFile data = current_place.get_data();
-            if (announce && toast != null && data.location.facts != null && data.location.facts.Length > 0)
+            // The arrival message is the place card now (Phase 7b): latitude, the noon height and
+            // daylight on 21 June and 21 December, and one comparison line. It waits if the start
+            // card or an info page is still open.
+            if (announce)
             {
-                toast.show(PlaceCatalog.title(key) + "\n" + data.location.facts[0], 6f);
+                if (info_card != null) info_card.request_place_card(key);
+                else if (toast != null)
+                {
+                    LocationFile fallback = current_place.get_data();
+                    if (fallback.location.facts != null && fallback.location.facts.Length > 0)
+                        toast.show(PlaceCatalog.title(key) + "\n" + fallback.location.facts[0], 6f);
+                }
             }
             Debug.Log("SUNPATH_PLACE loaded=" + key);
             is_busy = false;

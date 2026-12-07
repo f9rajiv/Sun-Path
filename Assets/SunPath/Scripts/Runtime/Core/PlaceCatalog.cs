@@ -13,15 +13,12 @@ namespace SunPath
 
         public static string scene_name(string key) => "Place_" + key;
 
-        public static string title(string key) => key switch
+        // The place names come from the strings file (Phase 7b); in English they are unchanged.
+        public static string title(string key)
         {
-            "oulu" => "Oulu",
-            "helsinki" => "Helsinki",
-            "everest" => "Everest",
-            "mexico_city" => "Mexico City",
-            "chennai" => "Chennai",
-            _ => key,
-        };
+            string text_key = "place.title." + key;
+            return Localization.has_text(text_key) ? Localization.text(text_key) : key;
+        }
 
         // Night sky glow from the city: azimuth of the glow centre, width (degrees), strength.
         // Same table as the web prototype (city_glow in site/sun_path_vr.html).

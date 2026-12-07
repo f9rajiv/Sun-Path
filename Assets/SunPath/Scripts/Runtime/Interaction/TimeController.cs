@@ -30,7 +30,7 @@ namespace SunPath
             {
                 state.set_time(day, minutes + 1f);   // one minute after: the sun is just visible
                 SunPosition.SunSky sun = SunPosition.solar_position(place, day, minutes);
-                announce("Sunrise " + SunTimes.clock(minutes) + ", in the " + SunTimes.compass(sun.azimuth_degrees) + " (" + Mathf.RoundToInt(sun.azimuth_degrees) + "°)", sun);
+                announce(Localization.format("toast.sunrise", SunTimes.clock(minutes), Localization.compass_phrase(sun.azimuth_degrees), Mathf.RoundToInt(sun.azimuth_degrees)), sun);
             }
             else
             {
@@ -47,8 +47,11 @@ namespace SunPath
             float noon = SunTimes.solar_noon(place, day);
             state.set_time(day, noon);
             SunPosition.SunSky sun = SunPosition.solar_position(place, day, noon);
-            string where = sun.elevation_degrees >= 0f ? " high in the " : " below the horizon in the ";
-            announce("Midday " + SunTimes.clock(noon) + ": the sun is " + sun.elevation_degrees.ToString("0.0") + "°" + where + SunTimes.compass(sun.azimuth_degrees), sun);
+            // Below the horizon the number is given as a positive height below it ("2.3° below"),
+            // never as "-2.3° below".
+            string key = sun.elevation_degrees >= 0f ? "toast.midday_up" : "toast.midday_down";
+            string height = Localization.number(Mathf.Abs(sun.elevation_degrees));
+            announce(Localization.format(key, SunTimes.clock(noon), height, Localization.compass_phrase(sun.azimuth_degrees)), sun);
         }
 
         public void sunset()
@@ -60,7 +63,7 @@ namespace SunPath
             {
                 state.set_time(day, minutes - 1f);
                 SunPosition.SunSky sun = SunPosition.solar_position(place, day, minutes);
-                announce("Sunset " + SunTimes.clock(minutes) + ", in the " + SunTimes.compass(sun.azimuth_degrees) + " (" + Mathf.RoundToInt(sun.azimuth_degrees) + "°)", sun);
+                announce(Localization.format("toast.sunset", SunTimes.clock(minutes), Localization.compass_phrase(sun.azimuth_degrees), Mathf.RoundToInt(sun.azimuth_degrees)), sun);
             }
             else
             {
@@ -78,9 +81,9 @@ namespace SunPath
             SunPosition.SunSky sun = SunPosition.solar_position(place, day, midnight);
             state.set_time(day, midnight);
             string message;
-            if (sun.elevation_degrees > 0f) message = "Midnight sun: at solar midnight the sun is still " + sun.elevation_degrees.ToString("0.0") + "° up.";
-            else if (sun.elevation_degrees > -6f) message = "Solar midnight: the sun is only " + (-sun.elevation_degrees).ToString("0.0") + "° below the horizon, so the sky stays light.";
-            else message = "Solar midnight: the sun is " + Mathf.RoundToInt(-sun.elevation_degrees) + "° below the horizon.";
+            if (sun.elevation_degrees > 0f) message = Localization.format("toast.night_midnight_sun", Localization.number(sun.elevation_degrees));
+            else if (sun.elevation_degrees > -6f) message = Localization.format("toast.night_twilight", Localization.number(-sun.elevation_degrees));
+            else message = Localization.format("toast.night_dark", Localization.number(-sun.elevation_degrees, "0"));
             if (toast != null) toast.show(message);
             if (hint != null) hint.clear();
         }
@@ -91,7 +94,7 @@ namespace SunPath
             SunTimes.Season season = SunTimes.next_season(state.day_of_year);
             state.set_time(season.day, state.local_minutes);
             float daylight = SunTimes.daylight_minutes(sky.location.place(), skyline, season.day);
-            if (toast != null) toast.show(season.name + ": daylight " + SunTimes.duration(daylight) + ".");
+            if (toast != null) toast.show(Localization.format("toast.season", season.name, SunTimes.duration(daylight)));
         }
 
         void announce(string message, SunPosition.SunSky sun)
@@ -104,7 +107,7 @@ namespace SunPath
         {
             float noon = SunTimes.solar_noon(place, day);
             bool up_at_noon = SunTimes.clearance(place, skyline, day, noon) >= 0f;
-            string message = up_at_noon ? "The sun does not set today: midnight sun." : "The sun stays below the horizon all day today.";
+            string message = Localization.text(up_at_noon ? "toast.no_set" : "toast.no_rise");
             if (toast != null) toast.show(message);
         }
     }

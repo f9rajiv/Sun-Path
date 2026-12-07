@@ -32,12 +32,18 @@ namespace SunPath
         // True in the Core scene that was loaded by the ruler scenes after a recalibration.
         public static bool returned_from_calibration { get; private set; }
 
+        // True while the information card is open (Phase 7b). The landmark labels and the sun
+        // path are transparent and drawn in a later queue than the card, so they would otherwise
+        // be painted straight across the text the student is reading.
+        public static bool card_is_open;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void clear_statics()
         {
             cached = null;
             pending_return = null;
             returned_from_calibration = false;
+            card_is_open = false;
         }
 
         // Works in Play mode and in edit mode (tests, the CLI), where Awake has not run.

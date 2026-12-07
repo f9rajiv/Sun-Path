@@ -36,6 +36,7 @@ namespace SunPath.EditorTools
         public const string shaders = root + "/Shaders";
         public const string textures = root + "/Textures";
         public const string hour_atlas = textures + "/hour_atlas.png";
+        public const string logo = textures + "/frugal_vr_oulu_logo.png";   // start card (Phase 7b)
         public const string materials = root + "/Materials";
         public const string generated_materials = materials + "/Generated";
         public const string scenes = root + "/Scenes";
@@ -70,6 +71,7 @@ namespace SunPath.EditorTools
         public const string overlay = SunPathPaths.materials + "/M_Overlay.mat";
         public const string toast_panel = SunPathPaths.materials + "/M_ToastPanel.mat";
         public const string fader = SunPathPaths.materials + "/M_Fader.mat";
+        public const string logo = SunPathPaths.materials + "/M_Logo.mat";
 
         // Texture slot of SunPath/SkyAndHorizonStrip -> file in Data/Locations/<key>/Strip/
         public static readonly (string slot, string file)[] sky_textures =
@@ -110,10 +112,17 @@ namespace SunPath.EditorTools
                 material.SetFloat("_ZTest", (float)CompareFunction.Always);
                 material.renderQueue = 4100;
             });
+            create_or_update(logo, "SunPath/UnlitTexture", material =>
+            {
+                Texture2D image = AssetDatabase.LoadAssetAtPath<Texture2D>(SunPathPaths.logo);
+                if (image == null) throw new Exception("missing " + SunPathPaths.logo + " (Phase 7b: copy the Frugal VR @ Oulu logo there)");
+                material.SetTexture("_MainTex", image);
+                material.SetColor("_Color", Color.white);        // drawn as it is
+            });
             foreach (string key in PlaceCatalog.keys) build_sky_material(key);
             AssetDatabase.SaveAssets();
             Debug.Log("SUNPATH_MATERIALS done");
-            return 6 + PlaceCatalog.keys.Length;
+            return 7 + PlaceCatalog.keys.Length;
         }
 
         public static Material build_sky_material(string key)
@@ -218,6 +227,7 @@ namespace SunPath.EditorTools
             Material fader_material = load<Material>(fader);
             Material ui_panel_material = load<Material>(ui_panel);
             Material sun_path_material = load<Material>(sun_path);
+            Material logo_material = load<Material>(logo);
             int gaze_layer = LayerMask.NameToLayer(gaze_layer_name);
             if (gaze_layer < 0) throw new Exception("layer 'Gaze' missing: add it with the Unity CLI (Phase 2: settings.tags_layers set)");
 
@@ -305,6 +315,15 @@ namespace SunPath.EditorTools
             hub.place_loader = loader;
             hub.sky = sky;
             hub.panel_material = ui_panel_material;
+
+            // Start card, information pages and the per-place explanation (Phase 7b).
+            var info_card = create("InfoCard").AddComponent<InfoCard>();
+            info_card.head = camera_object.transform;
+            info_card.sky = sky;
+            info_card.panel_material = ui_panel_material;
+            info_card.logo_material = logo_material;
+            hub.info_card = info_card;
+            loader.info_card = info_card;
 
             var performance = create("PerformanceHud").AddComponent<PerformanceHud>();
             performance.head = camera_object.transform;

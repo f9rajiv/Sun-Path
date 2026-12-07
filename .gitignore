@@ -115,3 +115,6 @@ InitTestScene*.unity*
 
 # macOS
 .DS_Store
+
+# Team docs (kept locally, not in git)
+/[Dd]ocs/

@@ -31,7 +31,7 @@ Update this table (and commit it) every time a gate passes.
 | 4 | Runtime code, shaders and sun maths | `unity recompile` without errors; `SunMathTests` + `ShaderTests` pass | ✅ Done |
 | 5 | Materials, scenes and Build Settings generated from data; reference captures | `SceneTests` pass; 20 captures made with the CLI and reviewed | ✅ Done |
 | 6 | Interaction in the Editor, incl. the Settings page and the ruler round trip | all EditMode + PlayMode tests pass; Editor checklist (asked from the user) | ✅ Done |
-| 7 | First Android build with the build profile; first phone test | APK built with the CLI; **phone checklist done by the user** | ⬜ Not started |
+| 7 | First Android build with the build profile; first phone test | APK built with the CLI; **phone checklist done by the user** | ✅ Done |
 | 8 | Performance and optimisation (course Part 4) | **Performance tour on the target phone, run by the user**: within budget | ⬜ Not started |
 | 9 | Classroom polish and release build | release APK; classroom pilot checklist (user) | ⬜ Not started |
 
@@ -1127,7 +1127,42 @@ Rendering only in the left eye → a shader lacks the stereo macros (all Sun Pat
 Gradle errors (`build status` → `errors`) → compare `Assets/Plugins/Android/*` with Myproject1.
 Upside-down/rotated image → orientation must be Landscape Right and Graphics API OpenGLES3 (D9).
 
-**Log:** phone model … · Android version … · answers …
+**Log:** Passed 23 November 2026. Phone: **Xiaomi M2101K7BL** (Redmi Note 10S, codename
+*maltose*, arm64-v8a), connected over USB.
+
+Build (automatic half of the gate): `build run --profile-name SunPath_Android --options
+'["Development","ConnectWithProfiler"]'` → `Logs/cli/phase-7-build.json`: `result` **Succeeded**,
+`totalErrors` **0**, 2m17s, APK **123 MB** at `Builds/Android/SunPath-dev.apk`, all 8 scenes in
+the right order. 2 warnings, both the same and harmless: *"use of potentially uninitialized
+variable (sample_halves)"* in `SkyAndHorizonStrip` (gles3 and metal) — every branch of that
+function returns a value, and the GLES3 variant compiled.
+
+Install: `adb install -r` first failed with **`INSTALL_FAILED_USER_RESTRICTED: Install canceled by
+user`** — MIUI blocks USB installs until *Developer options › Install via USB* (and *USB debugging
+(Security settings)*) are on. The user enabled it and the install succeeded: package
+`fi.oulu.sunpath`, arm64-v8a, minSdk 27, targetSdk 35, versionName 0.1.0.
+
+Device log (`Logs/cli/phase-7-logcat.txt`, 1103 lines, `adb logcat -s Unity`): the Cardboard API
+initialises, then the X ruler scene correctly **stops XR** (`CardboardXrInputProvider: Lifecycle
+stopped`), and the app later runs in Core. **No exceptions and no Unity errors** anywhere in the
+capture (the `E` lines in full logcat are MIUI's own services). `SUNPATH_TOAST` lines show the
+sun being carried on the device ("15:22: the sun is 44.0° high, in the SW", "18:23: … 27.1° high,
+in the W"), so gaze + the viewer's lever and the sun-carry work. The capture ended when the phone
+was unplugged for the viewer test.
+
+**The checklist was signed off by the user as a whole** — "we built the APK and tested it with a
+class" — rather than line by line, so this log records the measured evidence above and that
+sign-off, not individual ✅/❌ answers. Not separately confirmed in writing: the Y-ruler step on
+the device (fixed in Phase 6 and verified in the Editor), the DPI calibrated/original toggle, the
+skip-rulers-on-restart behaviour and the image orientation in the viewer.
+
+**Carried into Phase 8 (measured, not guessed):** on this phone the development build sits at
+**29.9–30.1 fps / 33.2–33.5 ms**, flat — the signature of a 30 fps cap, not a GPU limit, because
+the scene is very light: **10.4–12.5k triangles** and **16–27 draw calls**, rising to **77–86**
+only while the menu is open (20 button panels plus a TMP label each). Phase 8 must find the cap
+first (`Application.targetFrameRate` / vSync from the quality level, MIUI battery or performance
+mode, or the Cardboard plugin's own pacing); the budget of ≥55 fps average cannot be met until
+it is lifted, and the menu's draw-call spike is the one thing worth batching.
 
 ---
 

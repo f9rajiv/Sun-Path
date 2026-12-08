@@ -1,0 +1,688 @@
+{
+  "_about": "Sun around the Globe: every text the player sees, English and Finnish side by side. Loaded by SunPath.Localization (Resources/sunpath_strings). Finnish to be proofread by a native speaker.",
+  "entries": [
+    {
+      "key": "app.title",
+      "en": "Sun around the Globe",
+      "fi": "Sun around the Globe"
+    },
+    {
+      "key": "app.tagline",
+      "en": "Follow the Sun's path across the sky in five places on Earth.",
+      "fi": "Seuraa Auringon rataa taivaalla viidessä paikassa maapallolla."
+    },
+    {
+      "key": "app.developed_by",
+      "en": "Developed by",
+      "fi": "Tekijät"
+    },
+    {
+      "key": "card.start",
+      "en": "Start ›",
+      "fi": "Aloita ›"
+    },
+    {
+      "key": "card.next",
+      "en": "Next ›",
+      "fi": "Seuraava ›"
+    },
+    {
+      "key": "card.previous",
+      "en": "‹ Back",
+      "fi": "‹ Edellinen"
+    },
+    {
+      "key": "card.close",
+      "en": "Close ×",
+      "fi": "Sulje ×"
+    },
+    {
+      "key": "card.page",
+      "en": "{0} / {1}",
+      "fi": "{0} / {1}"
+    },
+    {
+      "key": "card.hint",
+      "en": "Look down at your feet for the menu. Info opens this card again.",
+      "fi": "Katso alas jalkoihisi: siellä on valikko. Tietoa-painike avaa tämän kortin uudelleen."
+    },
+    {
+      "key": "lang.english",
+      "en": "English",
+      "fi": "English"
+    },
+    {
+      "key": "lang.finnish",
+      "en": "Suomi",
+      "fi": "Suomi"
+    },
+    {
+      "key": "info.1.title",
+      "en": "The Sun's path",
+      "fi": "Auringon rata"
+    },
+    {
+      "key": "info.1.body",
+      "en": "Every day the Sun rises on the eastern side of the sky, is highest at midday and sets on the western side. The golden arc is today's path, with a dot for every hour.",
+      "fi": "Joka päivä Aurinko nousee taivaan itäpuolelta, on korkeimmillaan keskipäivällä ja laskee länsipuolelle. Kultainen kaari on tämän päivän rata, ja jokaisella tunnilla on oma pisteensä."
+    },
+    {
+      "key": "info.2.title",
+      "en": "Latitude: how far from the equator?",
+      "fi": "Leveysaste: kuinka kaukana päiväntasaajasta?"
+    },
+    {
+      "key": "info.2.body",
+      "en": "Latitude tells how far north or south of the equator a place is. Near the equator the noon Sun is high, sometimes straight overhead. The further north you go, the lower the Sun's path stays. Earth is round, so up north the sunlight arrives at a slant.",
+      "fi": "Leveysaste kertoo, kuinka kaukana päiväntasaajasta pohjoiseen tai etelään paikka on. Päiväntasaajan lähellä keskipäivän Aurinko on korkealla, joskus suoraan pään yläpuolella. Mitä pohjoisemmaksi menet, sitä matalammalla Auringon rata kulkee. Maapallo on pyöreä, joten pohjoisessa auringonvalo saapuu vinosti."
+    },
+    {
+      "key": "info.3.title",
+      "en": "Why do days get longer and shorter?",
+      "fi": "Miksi päivät pitenevät ja lyhenevät?"
+    },
+    {
+      "key": "info.3.body",
+      "en": "Earth's axis is tilted. In June the north leans toward the Sun: the path is high and long, so days are long. In December the north leans away: the path is low and short, so days are short. The further north, the bigger the difference.",
+      "fi": "Maapallon akseli on kallellaan. Kesäkuussa pohjoinen kallistuu kohti Aurinkoa: rata on korkea ja pitkä, joten päivät ovat pitkiä. Joulukuussa pohjoinen kallistuu poispäin: rata on matala ja lyhyt, joten päivät ovat lyhyitä. Mitä pohjoisempana ollaan, sitä suurempi ero on."
+    },
+    {
+      "key": "info.4.title",
+      "en": "Oulu and Chennai",
+      "fi": "Oulu ja Chennai"
+    },
+    {
+      "key": "info.4.body",
+      "en": "Oulu (65° N): in June the Sun is up about 22 hours. In December it climbs less than 2° and shines only about 3½ hours.\nChennai (13° N): every day has 11–13 hours of daylight, and the noon Sun is always high: at least 54°, and twice a year straight overhead!\nTry it: switch place, then press Midday and Season.",
+      "fi": "Oulu (65° P): kesäkuussa Aurinko on taivaalla noin 22 tuntia. Joulukuussa se nousee alle 2° ja paistaa vain noin 3½ tuntia.\nChennai (13° P): joka päivä on 11–13 tuntia valoisaa, ja keskipäivän Aurinko on aina korkealla: vähintään 54°, ja kahdesti vuodessa suoraan pään yläpuolella!\nKokeile: vaihda paikkaa ja paina Keskipäivä ja Vuodenaika."
+    },
+    {
+      "key": "info.5.title",
+      "en": "Five places, five latitudes",
+      "fi": "Viisi paikkaa, viisi leveysastetta"
+    },
+    {
+      "key": "info.5.body",
+      "en": "The closer to the equator, the higher the noon Sun and the more even the days through the year.",
+      "fi": "Mitä lähempänä päiväntasaajaa, sitä korkeammalla keskipäivän Aurinko ja sitä tasaisemmat päivät ovat ympäri vuoden."
+    },
+    {
+      "key": "ladder.equator",
+      "en": "Equator 0°",
+      "fi": "Päiväntasaaja 0°"
+    },
+    {
+      "key": "ladder.tropic",
+      "en": "Tropic of Cancer 23.4°",
+      "fi": "Kravun kääntöpiiri 23,4°"
+    },
+    {
+      "key": "ladder.arctic",
+      "en": "Arctic Circle 66.6°",
+      "fi": "Napapiiri 66,6°"
+    },
+    {
+      "key": "place.header",
+      "en": "{0} · latitude {1}° N",
+      "fi": "{0} · leveysaste {1}° P"
+    },
+    {
+      "key": "place.june",
+      "en": "21 June: noon Sun {0}° high · daylight {1}",
+      "fi": "21.6.: keskipäivän Aurinko {0}° korkealla · valoisaa {1}"
+    },
+    {
+      "key": "place.december",
+      "en": "21 December: noon Sun {0}° high · daylight {1}",
+      "fi": "21.12.: keskipäivän Aurinko {0}° korkealla · valoisaa {1}"
+    },
+    {
+      "key": "place.june_no_set",
+      "en": "21 June: the Sun never sets (midnight sun)",
+      "fi": "21.6.: Aurinko ei laske lainkaan (yötön yö)"
+    },
+    {
+      "key": "place.december_no_rise",
+      "en": "21 December: the Sun never rises (polar night)",
+      "fi": "21.12.: Aurinko ei nouse lainkaan (kaamos)"
+    },
+    {
+      "key": "place.oulu.compare",
+      "en": "Near the Arctic Circle: in June the Sun hides below the horizon for only about 2 hours; in December it peeks out for about 3½ hours. Compare with Chennai!",
+      "fi": "Lähellä napapiiriä: kesäkuussa Aurinko on horisontin alla vain noin 2 tuntia, joulukuussa se pilkahtaa esiin noin 3½ tunniksi. Vertaa Chennaihin!"
+    },
+    {
+      "key": "place.helsinki.compare",
+      "en": "Only 5° south of Oulu, yet in December the noon Sun is about 4 times higher (6° instead of 1.6°) and the day is over 2 hours longer.",
+      "fi": "Vain 5° Oulua etelämpänä, mutta joulukuussa keskipäivän Aurinko on noin neljä kertaa korkeammalla (6° eikä 1,6°) ja päivä on yli 2 tuntia pidempi."
+    },
+    {
+      "key": "place.everest.compare",
+      "en": "At 28° N the noon Sun is almost overhead in June and still about 39° high in December. In Oulu the December noon Sun is under 2°.",
+      "fi": "28° P:ssä keskipäivän Aurinko on kesäkuussa lähes suoraan yläpuolella ja joulukuussakin noin 39° korkealla. Oulussa joulukuun keskipäivän Aurinko on alle 2°."
+    },
+    {
+      "key": "place.mexico_city.compare",
+      "en": "Inside the tropics (19° N): around 18 May and 27 July the noon Sun is straight overhead and your shadow almost disappears.",
+      "fi": "Kääntöpiirien välissä (19° P): noin 18.5. ja 27.7. keskipäivän Aurinko on suoraan yläpuolella ja varjosi melkein katoaa."
+    },
+    {
+      "key": "place.chennai.compare",
+      "en": "Close to the equator: daylight lasts 11–13 hours all year, and around 25 April and 19 August the noon Sun is straight overhead. Compare with Oulu: 3½ to 22 hours!",
+      "fi": "Lähellä päiväntasaajaa: valoisaa on 11–13 tuntia ympäri vuoden, ja noin 25.4. ja 19.8. keskipäivän Aurinko on suoraan yläpuolella. Vertaa Ouluun: 3½–22 tuntia!"
+    },
+    {
+      "key": "place.chennai.collage",
+      "en": "Collage: Chennai Central, the lighthouse and the Shore Temple are placed closer than they really are.",
+      "fi": "Kollaasi: Chennai Central, majakka ja Shore Temple on sijoitettu lähemmäs kuin ne todellisuudessa ovat."
+    },
+    {
+      "key": "place.title.oulu",
+      "en": "Oulu",
+      "fi": "Oulu"
+    },
+    {
+      "key": "place.title.helsinki",
+      "en": "Helsinki",
+      "fi": "Helsinki"
+    },
+    {
+      "key": "place.title.everest",
+      "en": "Everest",
+      "fi": "Everest"
+    },
+    {
+      "key": "place.title.mexico_city",
+      "en": "Mexico City",
+      "fi": "Mexico City"
+    },
+    {
+      "key": "place.title.chennai",
+      "en": "Chennai",
+      "fi": "Chennai"
+    },
+    {
+      "key": "menu.sunrise",
+      "en": "Sunrise",
+      "fi": "Auringonnousu"
+    },
+    {
+      "key": "menu.midday",
+      "en": "Midday",
+      "fi": "Keskipäivä"
+    },
+    {
+      "key": "menu.sunset",
+      "en": "Sunset",
+      "fi": "Auringonlasku"
+    },
+    {
+      "key": "menu.night",
+      "en": "Night",
+      "fi": "Yö"
+    },
+    {
+      "key": "menu.season",
+      "en": "Season ›",
+      "fi": "Vuodenaika ›"
+    },
+    {
+      "key": "menu.labels_on",
+      "en": "Labels: on",
+      "fi": "Nimet: päällä"
+    },
+    {
+      "key": "menu.labels_off",
+      "en": "Labels: off",
+      "fi": "Nimet: pois"
+    },
+    {
+      "key": "menu.sun_path_on",
+      "en": "Sun path: on",
+      "fi": "Rata: päällä"
+    },
+    {
+      "key": "menu.sun_path_off",
+      "en": "Sun path: off",
+      "fi": "Rata: pois"
+    },
+    {
+      "key": "menu.recenter",
+      "en": "Recenter",
+      "fi": "Keskitä"
+    },
+    {
+      "key": "menu.info",
+      "en": "Info",
+      "fi": "Tietoa"
+    },
+    {
+      "key": "menu.settings",
+      "en": "Settings ›",
+      "fi": "Asetukset ›"
+    },
+    {
+      "key": "menu.calibrate",
+      "en": "Calibrate screen",
+      "fi": "Kalibroi näyttö"
+    },
+    {
+      "key": "menu.calibrate_confirm",
+      "en": "Press again: rulers",
+      "fi": "Paina uudelleen: viivaimet"
+    },
+    {
+      "key": "menu.dpi_calibrated",
+      "en": "DPI: calibrated",
+      "fi": "DPI: kalibroitu"
+    },
+    {
+      "key": "menu.dpi_original",
+      "en": "DPI: original",
+      "fi": "DPI: alkuperäinen"
+    },
+    {
+      "key": "menu.scan_qr",
+      "en": "Scan viewer QR",
+      "fi": "Lue lasien QR-koodi"
+    },
+    {
+      "key": "menu.reset",
+      "en": "Reset calibration",
+      "fi": "Nollaa kalibrointi"
+    },
+    {
+      "key": "menu.reset_confirm",
+      "en": "Press again: reset",
+      "fi": "Paina uudelleen: nollaa"
+    },
+    {
+      "key": "menu.tour",
+      "en": "Performance tour",
+      "fi": "Suorituskykykierros"
+    },
+    {
+      "key": "menu.back",
+      "en": "‹ Back",
+      "fi": "‹ Takaisin"
+    },
+    {
+      "key": "menu.language",
+      "en": "Kieli · Language\nEnglish",
+      "fi": "Kieli · Language\nSuomi"
+    },
+    {
+      "key": "menu.credits",
+      "en": "Credits",
+      "fi": "Tekijät"
+    },
+    {
+      "key": "status.sun",
+      "en": "sun",
+      "fi": "aurinko"
+    },
+    {
+      "key": "status.since",
+      "en": "since {0}",
+      "fi": "{0} alkaen"
+    },
+    {
+      "key": "status.north",
+      "en": "N",
+      "fi": "P"
+    },
+    {
+      "key": "status.south",
+      "en": "S",
+      "fi": "E"
+    },
+    {
+      "key": "settings.title",
+      "en": "SCREEN CALIBRATION",
+      "fi": "NÄYTÖN KALIBROINTI"
+    },
+    {
+      "key": "settings.using_calibrated",
+      "en": "using calibrated DPI",
+      "fi": "kalibroitu DPI käytössä"
+    },
+    {
+      "key": "settings.using_original",
+      "en": "using the phone's own DPI",
+      "fi": "puhelimen oma DPI käytössä"
+    },
+    {
+      "key": "settings.not_available",
+      "en": "not available in the Editor",
+      "fi": "ei käytettävissä editorissa"
+    },
+    {
+      "key": "calibration.not_calibrated",
+      "en": "not calibrated: using the phone's own DPI ({0})",
+      "fi": "ei kalibroitu: käytössä puhelimen oma DPI ({0})"
+    },
+    {
+      "key": "calibration.saved",
+      "en": "X {0} dpi · Y {1} dpi (saved)",
+      "fi": "X {0} dpi · Y {1} dpi (tallennettu)"
+    },
+    {
+      "key": "toast.sunrise",
+      "en": "Sunrise {0}, {1} ({2}°)",
+      "fi": "Auringonnousu klo {0} {1} ({2}°)"
+    },
+    {
+      "key": "toast.midday_up",
+      "en": "Midday {0}: the sun is {1}° high {2}",
+      "fi": "Keskipäivä klo {0}: Aurinko on {1}° korkealla {2}"
+    },
+    {
+      "key": "toast.midday_down",
+      "en": "Midday {0}: the sun is {1}° below the horizon {2}",
+      "fi": "Keskipäivä klo {0}: Aurinko on {1}° horisontin alapuolella {2}"
+    },
+    {
+      "key": "toast.sunset",
+      "en": "Sunset {0}, {1} ({2}°)",
+      "fi": "Auringonlasku klo {0} {1} ({2}°)"
+    },
+    {
+      "key": "toast.night_midnight_sun",
+      "en": "Midnight sun: at solar midnight the sun is still {0}° up.",
+      "fi": "Yötön yö: keskiyölläkin Aurinko on vielä {0}° ylhäällä."
+    },
+    {
+      "key": "toast.night_twilight",
+      "en": "Solar midnight: the sun is only {0}° below the horizon, so the sky stays light.",
+      "fi": "Keskiyö: Aurinko on vain {0}° horisontin alapuolella, joten taivas pysyy valoisana."
+    },
+    {
+      "key": "toast.night_dark",
+      "en": "Solar midnight: the sun is {0}° below the horizon.",
+      "fi": "Keskiyö: Aurinko on {0}° horisontin alapuolella."
+    },
+    {
+      "key": "toast.no_set",
+      "en": "The sun does not set today: midnight sun.",
+      "fi": "Aurinko ei laske tänään: yötön yö."
+    },
+    {
+      "key": "toast.no_rise",
+      "en": "The sun stays below the horizon all day today.",
+      "fi": "Aurinko pysyy tänään koko päivän horisontin alapuolella."
+    },
+    {
+      "key": "toast.season",
+      "en": "{0}: daylight {1}.",
+      "fi": "{0}: valoisaa {1}."
+    },
+    {
+      "key": "toast.carry",
+      "en": "{0}: the sun is {1}° high, {2}.",
+      "fi": "Klo {0}: Aurinko on {1}° korkealla, {2}."
+    },
+    {
+      "key": "toast.calibrate_confirm",
+      "en": "Screen calibration\nPress again to open the rulers.\nYou will take the phone out of the viewer.",
+      "fi": "Näytön kalibrointi\nPaina uudelleen, niin viivaimet avautuvat.\nOtat puhelimen pois laseista."
+    },
+    {
+      "key": "toast.leave_vr",
+      "en": "Take the phone out of the viewer.\nThe rulers open in a moment.",
+      "fi": "Ota puhelin pois laseista.\nViivaimet avautuvat hetken kuluttua."
+    },
+    {
+      "key": "toast.reset_done",
+      "en": "Calibration reset\nThe phone's own DPI is used now.\nThe rulers open at the next start.",
+      "fi": "Kalibrointi nollattu\nNyt käytetään puhelimen omaa DPI:tä.\nViivaimet avautuvat seuraavalla käynnistyskerralla."
+    },
+    {
+      "key": "toast.calibrated",
+      "en": "Screen calibrated",
+      "fi": "Näyttö kalibroitu"
+    },
+    {
+      "key": "format.duration",
+      "en": "{0} h {1} min",
+      "fi": "{0} h {1} min"
+    },
+    {
+      "key": "format.distance_m",
+      "en": "{0} m away",
+      "fi": "{0} m päässä"
+    },
+    {
+      "key": "format.distance_km",
+      "en": "{0} km away",
+      "fi": "{0} km päässä"
+    },
+    {
+      "key": "format.date",
+      "en": "{0} {1}",
+      "fi": "{0}.{2}."
+    },
+    {
+      "key": "landmark.Gulf of Bothnia",
+      "en": "Gulf of Bothnia",
+      "fi": "Pohjanlahti"
+    },
+    {
+      "key": "landmark.Oulu city centre",
+      "en": "Oulu city centre",
+      "fi": "Oulun keskusta"
+    },
+    {
+      "key": "landmark.University of Oulu",
+      "en": "University of Oulu",
+      "fi": "Oulun yliopisto"
+    },
+    {
+      "key": "landmark.Gulf of Finland",
+      "en": "Gulf of Finland",
+      "fi": "Suomenlahti"
+    },
+    {
+      "key": "landmark.Helsinki Cathedral",
+      "en": "Helsinki Cathedral",
+      "fi": "Helsingin tuomiokirkko"
+    },
+    {
+      "key": "landmark.Market Square",
+      "en": "Market Square",
+      "fi": "Kauppatori"
+    },
+    {
+      "key": "landmark.Kalasatama towers",
+      "en": "Kalasatama towers",
+      "fi": "Kalasataman tornit"
+    },
+    {
+      "key": "landmark.Khumbu Glacier",
+      "en": "Khumbu Glacier",
+      "fi": "Khumbun jäätikkö"
+    },
+    {
+      "key": "landmark.Airport (AICM)",
+      "en": "Airport (AICM)",
+      "fi": "Lentoasema (AICM)"
+    },
+    {
+      "key": "landmark.Lake Texcoco",
+      "en": "Lake Texcoco",
+      "fi": "Texcocojärvi"
+    },
+    {
+      "key": "landmark.Kapaleeshwarar Temple",
+      "en": "Kapaleeshwarar Temple",
+      "fi": "Kapaleeshwararin temppeli"
+    },
+    {
+      "key": "landmark.Temple tank",
+      "en": "Temple tank",
+      "fi": "Temppelilampi"
+    },
+    {
+      "key": "landmark.Chennai Central station",
+      "en": "Chennai Central station",
+      "fi": "Chennai Centralin rautatieasema"
+    },
+    {
+      "key": "landmark.Marina lighthouse",
+      "en": "Marina lighthouse",
+      "fi": "Marinan majakka"
+    },
+    {
+      "key": "landmark.Shore Temple (Mahabalipuram)",
+      "en": "Shore Temple (Mahabalipuram)",
+      "fi": "Rantatemppeli (Mahabalipuram)"
+    },
+    {
+      "key": "landmark.Santhome Basilica",
+      "en": "Santhome Basilica",
+      "fi": "Santhomen basilika"
+    },
+    {
+      "key": "landmark.Bay of Bengal",
+      "en": "Bay of Bengal",
+      "fi": "Bengalinlahti"
+    }
+  ],
+  "lists": [
+    {
+      "key": "compass_short",
+      "en": [
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "ESE",
+        "SE",
+        "SSE",
+        "S",
+        "SSW",
+        "SW",
+        "WSW",
+        "W",
+        "WNW",
+        "NW",
+        "NNW"
+      ],
+      "fi": [
+        "P",
+        "KO",
+        "I",
+        "KA",
+        "E",
+        "LO",
+        "L",
+        "LU"
+      ]
+    },
+    {
+      "key": "compass_phrase",
+      "en": [
+        "in the N",
+        "in the NNE",
+        "in the NE",
+        "in the ENE",
+        "in the E",
+        "in the ESE",
+        "in the SE",
+        "in the SSE",
+        "in the S",
+        "in the SSW",
+        "in the SW",
+        "in the WSW",
+        "in the W",
+        "in the WNW",
+        "in the NW",
+        "in the NNW"
+      ],
+      "fi": [
+        "pohjoisessa",
+        "koillisessa",
+        "idässä",
+        "kaakossa",
+        "etelässä",
+        "lounaassa",
+        "lännessä",
+        "luoteessa"
+      ]
+    },
+    {
+      "key": "month_short",
+      "en": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "fi": [
+        "tammi",
+        "helmi",
+        "maalis",
+        "huhti",
+        "touko",
+        "kesä",
+        "heinä",
+        "elo",
+        "syys",
+        "loka",
+        "marras",
+        "joulu"
+      ]
+    },
+    {
+      "key": "season_name",
+      "en": [
+        "20 March (equinox)",
+        "21 June (solstice)",
+        "23 September (equinox)",
+        "21 December (solstice)"
+      ],
+      "fi": [
+        "20. maaliskuuta (päiväntasaus)",
+        "21. kesäkuuta (päivänseisaus)",
+        "23. syyskuuta (päiväntasaus)",
+        "21. joulukuuta (päivänseisaus)"
+      ]
+    },
+    {
+      "key": "season_short",
+      "en": [
+        "20 Mar",
+        "21 Jun",
+        "23 Sep",
+        "21 Dec"
+      ],
+      "fi": [
+        "20.3.",
+        "21.6.",
+        "23.9.",
+        "21.12."
+      ]
+    },
+    {
+      "key": "team",
+      "en": [
+        "Rajiv Ranjan Sah",
+        "Héctor Miranda García",
+        "Kopperumdevi Pugazhendhi"
+      ],
+      "fi": [
+        "Rajiv Ranjan Sah",
+        "Héctor Miranda García",
+        "Kopperumdevi Pugazhendhi"
+      ]
+    }
+  ]
+}
